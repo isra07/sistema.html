@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1b33" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Profesionales Ópticos" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 140'%3E%3Crect width='260' height='140' rx='26' fill='%23fff'/%3E%3Cg stroke='%230e1b33' fill='none' stroke-width='6'%3E%3Cpath d='M0,70 H56 M204,70 H260'/%3E%3Cpath d='M56,70 C82,22 178,22 204,70 C178,118 82,118 56,70 Z' stroke-linejoin='round'/%3E%3Ccircle cx='130' cy='70' r='32'/%3E%3Cpath d='M130,51 V94 A24,24 0 1,1 154,70 H119'/%3E%3C/g%3E%3C/svg%3E" />
+  <title>Profesionales Ópticos — Lista de Precios</title>
+  <style>
+    :root{--navy:#0e1b33;--navy2:#1b3054;--gold:#a68446;--gold-bg:#faf7f0;--bg:#faf9f6;--surface:#fff;--text:#0e1b33;--muted:#6b7280;--line:#e7e4dc;--green:#166534;--green-bg:#f2f9f5;--green-line:#cce3d5;--red:#b91c1c;--red-bg:#fef2f2;--wa:#15803d;--r:14px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:88px;overflow-x:hidden;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+    header{background:#fff;border-top:3px solid var(--navy);border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:30}
+    .topbar{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo-slot{display:flex;align-items:center}
+    .logo-slot img{max-height:48px;width:auto;object-fit:contain;display:block}
+    .brand-meta{border-left:1px solid var(--line);padding-left:16px}
+    .brand-heritage{font-size:.66rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+    .brand-sub{font-size:.76rem;color:var(--muted)}
+    .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .t-btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 14px;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .t-btn:hover{border-color:var(--navy)}
+    .t-btn.add{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .t-btn.add:hover{background:var(--navy2)}
+    .t-btn.client-on{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+    .hub{max-width:1400px;margin:22px auto 0;padding:0 20px}
+    .hub-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+    .hub-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .hub-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--navy)}
+    .hub-quote{font-size:.78rem;color:var(--muted);letter-spacing:.2px}
+    .search-hero{position:relative;margin-bottom:18px}
+    .search-hero input{width:100%;padding:13px 44px 13px 44px;font-size:.95rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--navy);outline:none;transition:border-color .15s,background .15s}
+    .search-hero input:focus{border-color:var(--gold);background:#fff}
+    .search-hero .s-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+    .search-hero .s-clr{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:var(--line);color:var(--navy);width:24px;height:24px;border-radius:50%;font-size:.72rem;font-weight:700;cursor:pointer;display:none}
+    .hub-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);margin-bottom:8px;display:block}
+    .labs-grid{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
+    .lab-card-btn{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 15px;border-radius:10px;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .lab-card-btn:hover{border-color:var(--navy)}
+    .lab-card-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .lab-cnt{font-size:.72rem;opacity:.68;font-weight:500}
+    .lab-meta-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin-bottom:12px;font-size:.76rem;color:var(--muted)}
+    .lab-meta-strip strong{color:var(--navy)}
+    .lab-meta-btn{border:none;background:none;color:var(--gold);font-weight:700;font-size:.76rem;cursor:pointer;text-decoration:underline}
+    .subfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid #f1efe8}
+    .pills-scroll{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none}
+    .pills-scroll::-webkit-scrollbar{display:none}
+    .cat-pill{white-space:nowrap;border:1px solid transparent;background:var(--bg);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:.77rem;font-weight:600;cursor:pointer}
+    .cat-pill:hover{color:var(--navy);border-color:var(--line)}
+    .cat-pill.active{background:var(--navy);color:#fff}
+    .right-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .tech-select{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:.79rem;font-weight:600;color:var(--navy);cursor:pointer;outline:none}
+    .view-sw{display:inline-flex;background:var(--bg);padding:3px;border-radius:9px;border:1px solid var(--line);gap:2px}
+    .v-btn{border:none;background:transparent;color:var(--muted);padding:5px 11px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;white-space:nowrap}
+    .v-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+
+    .workspace{max-width:1400px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 395px;gap:22px;align-items:start}
+    .workspace>section{min-width:0}
+    .res-bar{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .15s,transform .15s}
+    .card:hover{border-color:#cbc5b5;transform:translateY(-1px)}
+    .c-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+    .c-kicker{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--gold)}
+    .c-edit{border:none;background:none;font-size:.73rem;font-weight:600;cursor:pointer;color:var(--muted);padding:2px 4px}
+    .c-edit:hover{color:var(--navy);text-decoration:underline}
+    .c-title{font-size:1rem;font-weight:700;color:var(--navy);margin-top:4px;line-height:1.3}
+    .c-sub{font-size:.8rem;font-weight:500;color:var(--muted);margin-top:3px}
+    .c-rng{font-size:.72rem;color:#9ca3af;margin-top:3px}
+    .opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+    .opt-p{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:4px 9px;border-radius:7px;font-size:.72rem;font-weight:600;cursor:pointer}
+    .opt-p:hover{border-color:var(--navy)}
+    .opt-p.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+    /* Selector sutil de colores */
+    .color-row{margin-top:10px;padding-top:8px;border-top:1px dashed #efede6}
+    .color-lbl{font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+    .color-lbl strong{color:var(--navy)}
+    .swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .sw-btn{width:20px;height:20px;border-radius:50%;border:2px solid rgba(14,27,51,.2);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+    .sw-btn:hover{transform:scale(1.12)}
+    .sw-btn.active{border-color:#fff;box-shadow:0 0 0 2px var(--navy);transform:scale(1.1)}
+
+    /* Selector Shamir AR + SPX Espejeado */
+    .shamir-box{margin-top:10px;padding:9px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;gap:7px}
+    .shamir-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+    .shamir-sel{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);font-size:.75rem;font-weight:600;outline:none;cursor:pointer}
+    .shamir-sel:focus{border-color:var(--gold)}
+    .spx-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border:1px solid var(--line);background:#fff;color:var(--navy);padding:5px 9px;border-radius:7px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .spx-toggle:hover{border-color:var(--navy)}
+    .spx-toggle.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .spx-colors{padding-top:4px;border-top:1px dashed #dfd9ca}
+
+    .c-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.72rem;margin-bottom:10px}
+    .c-cost-grid div span{display:block;color:var(--muted);font-size:.66rem}
+    .c-cost-grid div strong{color:var(--navy);font-size:.81rem}
+    .c-cost-grid .cc-full{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:4px;border-top:1px solid var(--line)}
+    .c-cost-grid .cc-full strong{color:var(--green)}
+    .c-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #f1efe8}
+    .c-price-lbl{font-size:.67rem;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.6px}
+    .c-price{font-size:1.32rem;font-weight:800;color:var(--navy)}
+    .c-add{background:var(--navy);color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:.81rem;cursor:pointer}
+    .c-add:hover{background:var(--gold)}
+
+    .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+    table.tbl{width:100%;border-collapse:collapse;font-size:.81rem}
+    .tbl th{background:var(--bg);color:var(--muted);font-size:.69rem;text-transform:uppercase;letter-spacing:.6px;text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
+    .tbl td{padding:11px 13px;border-bottom:1px solid #f1efe8;vertical-align:middle}
+    .tbl select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:.75rem;font-weight:600;max-width:195px;background:#fff}
+    .tbl-spx-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}
+    .tbl-spx-chk{display:inline-flex;align-items:center;gap:4px;font-size:.73rem;font-weight:600;color:var(--navy);cursor:pointer;background:var(--bg);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+    .raw-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;margin:2px;font-size:.73rem}
+    .raw-chip strong{color:var(--navy)}
+
+    .quote-card{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:82px}
+    .q-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+    .q-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+    .q-badge{font-family:"Plus Jakarta Sans",sans-serif;background:var(--gold-bg);color:var(--gold);border:1px solid #e6dbc5;font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:700}
+    .q-clr{border:none;background:none;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer}
+    .q-clr:hover{color:var(--red)}
+    .q-patient{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:500;color:var(--navy);background:var(--bg);margin-bottom:12px;outline:none}
+    .q-patient:focus{border-color:var(--gold);background:#fff}
+    .q-list{max-height:245px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    .q-empty{text-align:center;padding:28px 14px;background:var(--bg);border:1px dashed #d5cfc0;border-radius:12px;color:var(--muted);font-size:.84rem;line-height:1.55}
+    .q-item{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .q-item-name{font-size:.89rem;font-weight:700;color:var(--navy)}
+    .q-item-sub{font-size:.75rem;color:var(--muted);margin-top:2px}
+    .q-item-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+    .q-item-price{font-size:.98rem;font-weight:800;color:var(--navy)}
+    .q-step{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px}
+    .q-step button{width:22px;height:22px;border:none;background:var(--bg);border-radius:5px;font-weight:700;cursor:pointer;font-size:.85rem;color:var(--navy)}
+    .q-step span{min-width:16px;text-align:center;font-size:.8rem;font-weight:700}
+    .q-extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+    .q-ext-btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px;border-radius:9px;font-size:.77rem;font-weight:600;cursor:pointer;text-align:center}
+    .q-drawer{display:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+    .q-drawer.open{display:block}
+    .qc-row{display:grid;grid-template-columns:1fr 92px;gap:6px;margin-bottom:6px}
+    .qc-row input{padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:.83rem;width:100%;background:#fff}
+    .qc-go{width:100%;background:var(--navy);color:#fff;border:none;border-radius:7px;padding:8px;font-weight:600;font-size:.8rem;cursor:pointer}
+    .rx-g{display:grid;grid-template-columns:28px repeat(4,1fr);gap:4px;align-items:center;margin-bottom:5px;font-size:.73rem}
+    .rx-g input{width:100%;padding:5px;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:.76rem;background:#fff}
+    .disc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:var(--gold-bg);border:1px solid #e7decb;border-radius:10px;padding:8px 11px;margin-bottom:12px}
+    .disc-bar span{font-size:.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+    .disc-controls{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+    .d-chip{border:1px solid #e7decb;background:#fff;color:var(--navy);font-size:.73rem;font-weight:600;padding:4px 8px;border-radius:999px;cursor:pointer}
+    .d-in{width:58px;padding:4px 6px;border:1px solid #e7decb;border-radius:7px;font-size:.79rem;font-weight:700;text-align:center;background:#fff}
+    .d-sel{padding:4px 5px;border:1px solid #e7decb;border-radius:7px;font-size:.77rem;font-weight:600;background:#fff}
+    .patient-total-box{background:var(--navy);color:#fff;border-radius:13px;padding:15px 17px;margin-bottom:12px;border-bottom:2px solid var(--gold)}
+    .pt-row{display:flex;justify-content:space-between;font-size:.84rem;color:#cbd5e1;margin-bottom:4px}
+    .pt-grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14)}
+    .pt-grand span:first-child{font-size:.92rem;font-weight:600;color:#ebdcc0}
+    .pt-grand strong{font-size:1.65rem;font-weight:800;letter-spacing:.3px}
+    .int-box{background:var(--green-bg);border:1px solid var(--green-line);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:.77rem}
+    .int-box.loss{background:var(--red-bg);border-color:#fecaca}
+    .int-r{display:flex;justify-content:space-between;margin-bottom:2px;color:#334155}
+    .int-p{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;color:var(--green);margin-top:4px;padding-top:4px;border-top:1px solid rgba(0,0,0,.08)}
+    .int-box.loss .int-p{color:var(--red)}
+    .q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .qb{padding:10px;border-radius:10px;font-weight:600;font-size:.83rem;cursor:pointer}
+    .qb.copy{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    .qb.pdf{background:var(--navy);color:#fff;border:none}
+    .qb.wa{background:var(--wa);color:#fff;border:none;grid-column:1/-1;font-size:.88rem;padding:11px;font-weight:700}
+    body.client-mode .internal-only{display:none!important}
+
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(14,27,51,.5);backdrop-filter:blur(3px);z-index:60;align-items:center;justify-content:center;padding:16px}
+    .modal-bg.open{display:flex}
+    .modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:22px;border:1px solid var(--line)}
+    .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .m-btn{border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer}
+    .m-btn:hover{border-color:var(--navy)}
+    .lab-set-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+    .ls-tab{border:1px solid var(--line);background:var(--bg);color:var(--navy);padding:5px 10px;border-radius:8px;font-size:.75rem;font-weight:600;cursor:pointer}
+    .ls-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .fg{display:grid;gap:11px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .fi label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+    .fi input,.fi select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:.85rem;background:#fff}
+    .opt-r{display:grid;grid-template-columns:1fr 120px 34px;gap:6px;margin-bottom:6px}
+    .opt-del{border:none;background:var(--red-bg);color:var(--red);border-radius:8px;font-weight:700;cursor:pointer}
+    .m-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+    .btn-sv{background:var(--navy);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-weight:600;cursor:pointer}
+    .btn-dl{background:var(--red-bg);color:var(--red);border:none;padding:10px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-size:.83rem;font-weight:600;opacity:0;pointer-events:none;transition:all .22s ease;z-index:80}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .mob-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:#fff;padding:11px 16px;justify-content:space-between;align-items:center;z-index:40}
+    .mob-bar button{background:var(--gold);color:#fff;border:none;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+    .close-mob{display:none}#printArea{display:none}
+    @media print{
+      body{background:#fff;padding:0}body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:24px;color:#0e1b33;font-family:Arial,sans-serif}
+      .p-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0e1b33;padding-bottom:14px;margin-bottom:18px}.p-info{text-align:right;font-size:12px;line-height:1.5}
+      .p-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.p-table th{background:#0e1b33;color:#fff;padding:9px;text-align:left}.p-table td{border-bottom:1px solid #cbd5e1;padding:9px}
+      .p-totals{width:280px;margin-left:auto;font-size:14px}.p-totals div{display:flex;justify-content:space-between;padding:4px 0}.p-totals .p-grand{font-size:18px;font-weight:800;border-top:2px solid #0e1b33;margin-top:6px;padding-top:8px}
+      .p-rx{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;font-size:12px;margin-bottom:14px}.p-foot{margin-top:28px;border-top:1px dashed #94a3b8;padding-top:10px;font-size:11px;color:#475569;text-align:center}
+    }
+    @media(max-width:980px){
+      .workspace{grid-template-columns:1fr}.mob-bar{display:flex}.toast{bottom:74px}.brand-meta{display:none}
+      .quote-card{display:none;position:fixed;inset:0;top:auto;max-height:92vh;overflow-y:auto;z-index:50;border-radius:20px 20px 0 0}
+      .quote-card.open{display:block}.close-mob{display:inline-block;background:var(--bg);border:none;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-slot" id="headerLogoSlot"></div>
+        <div class="brand-meta">
+          <div class="brand-heritage">Cuernavaca · Desde 1992</div>
+          <div class="brand-sub" id="modeSubtitle">Vista Equipo · Costos s/IVA, c/IVA y Ganancia</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="t-btn add internal-only" onclick="openModal()">+ Nuevo</button>
+        <button class="t-btn internal-only" onclick="openSettingsModal()">Ajustes</button>
+        <button class="t-btn" id="modeToggleBtn" onclick="toggleClientMode()">Modo Cliente</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hub">
+    <div class="hub-card">
+      <div class="hub-top">
+        <h2 class="hub-title">Catálogo &amp; Cotizador Óptico</h2>
+        <span class="hub-quote">“Precisión antes que facilidad · Honestidad antes que venta”</span>
+      </div>
+      <div class="search-hero">
+        <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar diseño, material, tratamiento o SKU (Varilux, ClearMind, Biofinity, CR-39)..." />
+        <button class="s-clr" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <span class="hub-label">Laboratorios</span>
+      <div class="labs-grid" id="labTabs"></div>
+      <div class="lab-meta-strip internal-only" id="labMetaStrip"></div>
+      <div class="subfilters">
+        <div class="pills-scroll" id="catTabs"></div>
+        <div class="right-tools">
+          <select class="tech-select" id="techSelect" onchange="setTech(this.value)">
+            <option value="Todos">Toda tecnología</option>
+            <option value="Blanco">Blanco</option>
+            <option value="Blue">Filtro Luz Azul</option>
+            <option value="Foto">Transitions / Foto</option>
+            <option value="Polarizado">Polarizado / Sol</option>
+          </select>
+          <div class="view-sw">
+            <button class="v-btn active" id="btnViewCards" onclick="setViewMode('cards')">Tarjetas</button>
+            <button class="v-btn" id="btnViewList" onclick="setViewMode('list')">Lista</button>
+            <button class="v-btn internal-only" id="btnViewRaw" onclick="setViewMode('raw')" title="Precios exactos sin IVA">Sin IVA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section>
+      <div class="res-bar"><span id="resultsCount">Cargando...</span></div>
+      <div id="catalogContainer"></div>
+    </section>
+
+    <aside class="quote-card" id="quotePanel">
+      <div class="q-head">
+        <h2>Cotización <span class="q-badge" id="qPillCount">0</span></h2>
+        <button class="q-clr" onclick="clearQuote()">Limpiar</button>
+        <button class="close-mob" onclick="toggleMobileQuote()">Cerrar</button>
+      </div>
+      <input type="text" class="q-patient" id="clientName" placeholder="Nombre del paciente (opcional)" />
+      <div class="q-list" id="quoteItems"></div>
+      <div class="q-extras">
+        <button type="button" class="q-ext-btn" onclick="document.getElementById('qcBox').classList.toggle('open')">+ Armazón / Extra</button>
+        <button type="button" class="q-ext-btn" onclick="document.getElementById('rxBox').classList.toggle('open')">+ Graduación</button>
+      </div>
+      <div class="q-drawer" id="qcBox">
+        <div class="qc-row"><input type="text" id="qcName" placeholder="Ej. Armazón / Examen" /><input type="number" id="qcPrice" min="0" step="1" placeholder="$ Precio" /></div>
+        <button type="button" class="qc-go" onclick="addCustomItemToCart()">Sumar a la cotización</button>
+      </div>
+      <div class="q-drawer" id="rxBox">
+        <div class="rx-g" style="font-weight:700;color:var(--muted);text-align:center;"><span></span><span>Esf</span><span>Cil</span><span>Eje</span><span>Add</span></div>
+        <div class="rx-g"><strong>OD</strong><input id="odEsf" placeholder="0.00"/><input id="odCil" placeholder="0.00"/><input id="odEje" placeholder="0°"/><input id="odAdd" placeholder="+0.00"/></div>
+        <div class="rx-g"><strong>OI</strong><input id="oiEsf" placeholder="0.00"/><input id="oiCil" placeholder="0.00"/><input id="oiEje" placeholder="0°"/><input id="oiAdd" placeholder="+0.00"/></div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.75rem;"><strong>DIP:</strong><input id="rxDip" placeholder="Ej. 62 mm" style="flex:1;padding:5px;border:1px solid var(--line);border-radius:6px;background:#fff;" /></div>
+      </div>
+      <div class="disc-bar">
+        <span>Descuento</span>
+        <div class="disc-controls">
+          <button class="d-chip" onclick="setQuickDisc(0)">0%</button>
+          <button class="d-chip" onclick="setQuickDisc(10)">10%</button>
+          <button class="d-chip" onclick="setQuickDisc(15)">15%</button>
+          <button class="d-chip" onclick="setQuickDisc(20)">20%</button>
+          <select class="d-sel" id="discountType"><option value="pct">%</option><option value="fixed">$</option></select>
+          <input class="d-in" type="number" id="discountVal" min="0" placeholder="0" />
+        </div>
+      </div>
+      <div class="patient-total-box">
+        <div class="pt-row"><span>Subtotal:</span><span id="qPublicSub">$0.00</span></div>
+        <div class="pt-row" id="discRow" style="display:none;color:#ebdcc0;"><span>Descuento aplicado:</span><span id="qDiscAmt">-$0.00</span></div>
+        <div class="pt-grand"><span>Total a Pagar</span><strong id="qFinalTotal">$0.00</strong></div>
+      </div>
+      <div class="int-box internal-only" id="internalSummary">
+        <div class="int-r"><span>Costo Lab Neto (s/IVA):</span><strong id="qCostNoIva">$0.00</strong></div>
+        <div class="int-r"><span>Costo Lab Total (c/IVA):</span><strong id="qCostWithIva">$0.00</strong></div>
+        <div class="int-p"><span>Tu Ganancia Neta:</span><span id="qProfit">$0.00 (0%)</span></div>
+      </div>
+      <div class="q-btns">
+        <button class="qb copy" onclick="copyQuote()">Copiar</button>
+        <button class="qb pdf" onclick="printQuote()">PDF / Imprimir</button>
+        <button class="qb wa" onclick="sendWhatsApp()">Enviar por WhatsApp</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:.74rem;opacity:.85;">Total (<span id="mobileCount">0</span>)</div><div style="font-size:1.15rem;font-weight:800;" id="mobileTotal">$0.00</div></div>
+    <button onclick="toggleMobileQuote()">Ver Cotización</button>
+  </div>
+
+  <!-- Modal Ajustes por Laboratorio -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <div class="m-head"><h3>Ajustes por Laboratorio y Seguridad</h3><button class="m-btn" onclick="closeSettingsModal()">Cerrar</button></div>
+      <div class="fg">
+        <div class="fi">
+          <label>Configurar Laboratorio:</label>
+          <div class="lab-set-tabs" id="labSettingTabs"></div>
+        </div>
+        <div class="fr3">
+          <div class="fi"><label>IVA Lab (%)</label><input type="number" id="ivaInput" min="0" max="50" step="1" /></div>
+          <div class="fi"><label>Factor Venta</label><input type="number" id="factorInput" min="1" max="15" step="0.1" /></div>
+          <div class="fi"><label>Promo Lab (%)</label><input type="number" id="labDiscInput" min="0" max="90" step="1" title="Descuento que te otorga el laboratorio" /></div>
+        </div>
+        <div class="fr2">
+          <div class="fi"><label>Aplicar factor sobre:</label><select id="factorBase"><option value="withIva">Costo con IVA</option><option value="noIva">Costo sin IVA</option></select></div>
+          <div class="fi"><label>Si hay Promo Lab (%):</label><select id="promoMode"><option value="passToClient">También baja precio público</option><option value="keepPublic">Solo baja mi costo (+ ganancia)</option></select></div>
+        </div>
+        <div class="fr2">
+          <div class="fi"><label>Redondeo (este lab):</label><select id="roundSelect"><option value="exact">Exacto</option><option value="10">Al $10</option><option value="50">Al $50</option></select></div>
+          <div class="fi"><label>PIN Modo Cliente (general):</label><input type="text" id="pinInput" maxlength="8" placeholder="Ej. 1992" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="m-btn" onclick="applyLabSettingsToAll()">Aplicar este IVA, Factor y Promo a todos los labs</button>
+        </div>
+
+        <div class="fi" style="background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--line);">
+          <label>Logotipo Original (sube <code>logo.png</code> en GitHub o cárgalo aquí):</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="m-btn" onclick="document.getElementById('logoFile').click()">Subir mi logo</button>
+            <button type="button" class="m-btn" onclick="clearCustomLogo()">Usar logo.png / SVG</button>
+            <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="uploadCustomLogo(event)" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
+          <button class="m-btn" onclick="exportCatalog()">Exportar JSON</button>
+          <button class="m-btn" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importCatalog(event)" />
+          <button class="m-btn" onclick="resetCatalog()" style="color:var(--red);">Restaurar Original</button>
+        </div>
+      </div>
+      <div class="m-foot" style="justify-content:flex-end;"><button class="btn-sv" onclick="closeSettingsModal()">Listo</button></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="productModal">
+    <div class="modal">
+      <div class="m-head"><h3 id="modalTitle">Editar Producto</h3><button class="m-btn" onclick="closeModal()">Cerrar</button></div>
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="editId" />
+        <div class="fg">
+          <div class="fr2">
+            <div class="fi"><label>Laboratorio</label><select id="fLab" required><option value="Essilor">Essilor</option><option value="Zeiss">Zeiss</option><option value="Shamir">Shamir</option><option value="Provedoptic">Provedoptic</option><option value="Nueva Era">Nueva Era</option><option value="Visual Optic">Visual Optic</option><option value="Quintin">Quintin</option></select></div>
+            <div class="fi"><label>Categoría</label><input type="text" id="fCat" list="catSug" required /><datalist id="catSug"><option value="Progresivos"/><option value="Visión Sencilla Digital"/><option value="Visión Sencilla Procesada"/><option value="Visión Sencilla Convencional"/><option value="Ocupacionales"/><option value="Bifocal / Ocupacional"/><option value="Control Miopía"/><option value="Graduaciones Especiales"/><option value="Terminadas"/><option value="Bases"/><option value="Tratamientos"/><option value="Servicios"/><option value="Básicos Digitales (CBD)"/><option value="Lentes de Contacto"/><option value="Soluciones y Gotas"/><option value="Accesorios y Estuches"/><option value="Equipo de Gabinete"/><option value="Armazones / Otros"/></datalist></div>
+          </div>
+          <div class="fi"><label>Nombre / Diseño</label><input type="text" id="fName" required /></div>
+          <div class="fr2"><div class="fi"><label>Material / Marca</label><input type="text" id="fVariant" required /></div><div class="fi"><label>Rango / SKU</label><input type="text" id="fRange" /></div></div>
+          <div class="fi"><label>Precios de Laboratorio (SIN IVA)</label><div id="priceOptionsContainer"></div><button type="button" class="m-btn" onclick="addPriceOptionRow()" style="margin-top:4px;">+ Agregar opción</button></div>
+        </div>
+        <div class="m-foot"><button type="button" class="btn-dl" id="btnDeleteProduct" onclick="deleteProduct()">Eliminar</button><div style="display:flex;gap:8px;"><button type="button" class="m-btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn-sv">Guardar</button></div></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const REAL_LABS=["Essilor","Zeiss","Shamir","Provedoptic","Nueva Era","Visual Optic","Quintin"];
+    const LABS=["Todos",...REAL_LABS];
+    const STORAGE_KEY="optica_catalogo_v5", CONFIG_KEY="optica_config_v4", LOGO_KEY="optica_logo_v1";
+    const COLOR_GROUPS={
+      polarizado:[{n:"Gris (Grey)",h:"#6b7280"},{n:"Marrón (Brown)",h:"#7c4a2d"}],
+      adaptivesun:[{n:"Grey (Gris)",h:"#6b7280"},{n:"Brown (Marrón/Café)",h:"#7c4a2d"},{n:"Pioneer (Verde-grisáceo)",h:"#4f6354"},{n:"Blue (Azul)",h:"#2563eb"}],
+      transitions:[{n:"Rubí",h:"#9f1239"},{n:"Gris",h:"#6b7280"},{n:"Ámbar",h:"#d97706"},{n:"Café",h:"#7c4a2d"},{n:"Zafiro",h:"#1d4ed8"},{n:"Amatista",h:"#7e22ce"},{n:"Verde Esmeralda",h:"#059669"},{n:"Verde Grafito",h:"#3f4f42"}]
+    };
+    const SPX_COLORS=[
+      {n:"Dorado",h:"#d4af37"},
+      {n:"Plateado",h:"#cbd5e1"},
+      {n:"Verde",h:"#15803d"},
+      {n:"Azul",h:"#1d4ed8"}
+    ];
+
+    let _id=1;
+    const it=(lab,cat,name,variant,range,prices)=>({id:_id++,lab,category:cat,name,variant,range,prices});
+    const C=(a,b,c,d,e,f,g)=>{const o={};if(a!=null)o["Crizal Natural Look"]=a;if(b!=null)o["Crizal Prevencia"]=b;if(c!=null)o["Crizal Sapphire HR"]=c;if(d!=null)o["Crizal Rock"]=d;if(e!=null)o["Crizal Easy Pro"]=e;if(f!=null)o["Optikot"]=f;if(g!=null)o["Sin AR"]=g;return o;};
+    const Z4=(a,b,c,d)=>({"Individual 3":a,"Superb":b,"Plus":c,"Pure":d});
+    const Z2=(a,b,k1="Individual 3",k2="Visión Sencilla")=>({[k1]:a,[k2]:b});
+    const ne=(p)=>Math.round(p*1.10*100)/100;
+
+    function buildDefaultCatalog(){
+      const list=[], seen=new Set();
+      const pushU=(l,c,n,v,r,p)=>{const k=`${l}|${c}|${n}|${v}|${r}`.toLowerCase().replace(/\s+/g," ").trim();if(seen.has(k))return;seen.add(k);list.push(it(l,c,n,v,r,p));};
+      const E=(c,n,v,r,p)=>pushU("Essilor",c,n,v,r,p), Z=(c,n,v,r,p)=>pushU("Zeiss",c,n,v,r,p), S=(c,n,v,r,p)=>pushU("Shamir",c,n,v,r,p);
+      const P=(c,n,v,r,p)=>pushU("Provedoptic",c,n,v,r,typeof p==="number"?{"Par":p}:p);
+      const N=(c,n,v,r,p)=>pushU("Nueva Era",c,n,v,r,typeof p==="number"?{"Precio (+10%)":ne(p)}:Object.fromEntries(Object.entries(p).map(([k,val])=>[k,ne(val)])));
+      const grp=(fn,c,n,rows)=>rows.forEach(([v,r,p])=>fn(c,n,v,r,p));
+
+      // ESSILOR
+      grp(E,"Progresivos","Varilux XR pro",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(10412.6,10359.6,10359.6,10199.6,10037.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:7179.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8352.6,8299.6,8299.6,8139.6,7977.8)]]);
+      grp(E,"Progresivos","Varilux XR track",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(6212.6,6159.6,6159.6,5999.6,5837.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(6512.6,6459.6,6459.6,6299.6,6137.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(9612.6,9559.6,9559.6,9399.6,9237.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:6419.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4552.6,4499.6,4499.6,4339.6,4177.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5112.6,5059.6,5059.6,4899.6,4737.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8012.6,7959.6,7959.6,7799.6,7637.8)]]);
+      grp(E,"Progresivos","Varilux XR design",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8152.6,8099.6,8099.6,7939.6,7777.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:5779.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4112.6,4059.6,4059.6,3899.6,3737.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4612.6,4559.6,4559.6,4399.6,4237.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7812.6,7759.6,7759.6,7599.6,7437.8)]]);
+      grp(E,"Progresivos","Varilux Physio extensee",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(5612.6,5559.6,5559.6,5399.6,5237.8)],["T&L 1.67 • Transitions GEN S","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(7612.6,7559.6,7559.6,7399.6,7237.8)],["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5152.6,5099.6,5099.6,4939.6,4777.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7212.6,7159.6,7159.6,6999.6,6837.8)],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(3752.6,3699.6,3699.6,3539.6,3377.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(6212.6,6159.6,6159.6,5999.6,5837.8)],["Transitions Color Touch","Degradado y entintado (5 colores)",C(6432.6,6379.6,6379.6,6219.6,6057.8)]]);
+      grp(E,"Progresivos","Varilux Comfort Max",[["T&L 1.67 • Blanco","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(4352.6,4299.6,4299.6,4139.6,3977.8)],["T&L 1.67 • Transitions GEN S","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(6412.6,6359.6,6359.6,6199.6,6037.8,5879.6,5299.8)],["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4112.6,4059.6,4059.6,3899.6,3737.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4112.6,4059.6,4059.6,3899.6,3737.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5352.6,5299.6,5299.6,5139.6,4977.8,4819.6,4239.8)],["Airwear 1.59 • Xtractive II NG","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(6812.6,6759.6,6759.6,6599.6,6437.8)],["Airwear 1.59 • Transitions Mirrors","Optikot cara interna",{Optikot:6979.4}],["Airwear 1.59 • Xperio Mirrors","AR solo cara interna",{Optikot:4879.6}],["Airwear 1.59 • Xperio Polarizado","Gris y Café",{Optikot:4279.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(3212.6,3159.6,3159.6,2999.6,2837.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4952.6,4899.6,4899.6,4739.6,4577.8,4419.6,3839.8)],["Transitions Color Touch","Degradado y entintado",C(5172.6,5119.6,5119.6,4959.6,4797.8,4639.6)]]);
+      grp(E,"Progresivos","Varilux Liberty 3.0",[["T&L 1.67 • Blanco","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(3612.6,3559.6,3559.6,3399.6,3237.8)],["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(3352.6,3299.6,3299.6,3139.6,2977.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(3412.6,3359.6,3359.6,3199.6,3037.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4690.8,4637.8,4637.8,4477.8,4316,4157.8,3578)],["Airwear 1.59 • Xtractive II NG","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5512.6,5459.6,5459.6,5299.6,5137.8)],["Airwear 1.59 • Transitions Mirrors","Optikot cara interna",{Optikot:5679.4}],["Airwear 1.59 • Xperio Mirrors","AR solo cara interna",{Optikot:4219.6}],["Airwear 1.59 • Xperio Polarizado","Gris y Café",{Optikot:3479.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(2752.6,2699.6,2699.6,2539.6,2377.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4612.6,4559.6,4559.6,4399.6,4237.8,4079.6,3499.8)],["Transitions Color Touch","Degradado y entintado",C(4832.6,4779.6,4779.6,4619.6,4457.8,4299.6)]]);
+      grp(E,"Progresivos","KODAK Unique Infinite",[["Airwear 1.59 • Blanco","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(3112.6,3059.6,3059.6,2899.6,2737.8,2579.6,1999.8)],["Airwear 1.59 • Blue Capture","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(3152.6,3099.6,3099.6,2939.6,2777.8,2619.6,2039.8)],["Airwear 1.59 • Transitions GEN S","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(4912.6,4859.6,4859.6,4699.6,4537.8,null,3799.8)],["Orma 1.50 • Blanco","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(2312.6,2259.6,2259.6,2099.6,1937.8,1779.6,1199.8)],["Orma 1.50 • Transitions GEN S","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(4512.6,4459.6,4459.6,4299.6,4137.8,null,3399.8)],["Transitions Color Touch","Degradado y entintado",C(4732.6,4679.6,4679.6,4519.6,4357.8)]]);
+      grp(E,"Progresivos","KODAK Unique DRO",[["Airwear 1.59 • Blanco","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(3012.6,2959.6,2959.6,2799.6,2637.8,2479.6,1899.8)],["Airwear 1.59 • Blue Capture","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(3012.6,2959.6,2959.6,2799.6,2637.8,2479.6,1899.8)],["Airwear 1.59 • Transitions GEN S","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(4812.6,4759.6,4759.6,4599.6,4437.8,4279.6,3699.8)],["Orma 1.50 • Blanco","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(2212.6,2159.6,2159.6,1999.6,1837.8,1679.6,1099.8)],["Orma 1.50 • Transitions GEN S","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(4352.6,4299.6,4299.6,4139.6,3977.8,3819.6,3239.8)]]);
+      grp(E,"Progresivos","KODAK Easy 2 Max",[["Airwear 1.59 • Blanco","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(2952.6,2899.6,2899.6,2739.6,2577.8,2419.6,1839.8)],["Airwear 1.59 • Blue Capture","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(2912.6,2859.6,2859.6,2699.6,2537.8,2379.6,1799.8)],["Airwear 1.59 • Transitions GEN S","Esf +4.50 a -10 | Cil -6 | Add 1 a 3.50",C(4552.6,4499.6,4499.6,4339.6,4177.8,4019.6,3439.8)],["Orma 1.50 • Blanco","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(2212.6,2159.6,2159.6,1999.6,1837.8,1679.6,1099.8)],["Orma 1.50 • Transitions GEN S","Esf +4.50 a -9 | Cil -6 | Add 1 a 3.50",C(3912.6,3859.6,3859.6,3699.6,3537.8,3379.6,2799.8)]]);
+      grp(E,"Progresivos","KODAK Precise Next",[["Airwear 1.59 • Blanco","Esf +4.50 a -10 | Cil -6 | Add 1 a 3",C(2752.6,2699.6,2699.6,2539.6,2377.8,2219.6,1639.8)],["Airwear 1.59 • Blue Capture","Esf +4.50 a -10 | Cil -6 | Add 1 a 3",C(2752.6,2699.6,2699.6,2539.6,2377.8,2219.6,1639.8)],["Airwear 1.59 • Transitions GEN S","Esf +4.50 a -10 | Cil -6 | Add 1 a 3",C(4412.6,4359.6,4359.6,4199.6,4037.8,3879.6,3299.8)],["Orma 1.50 • Blanco","Esf +4.50 a -9 | Cil -6 | Add 1 a 3",C(2112.6,2059.6,2059.6,1899.6,1737.8,1579.6,999.8)],["Orma 1.50 • Blue Capture","Esf +4.50 a -9 | Cil -6 | Add 1 a 3",C(2312.6,2259.6,2259.6,2099.6,1937.8,1779.6,1199.8)],["Orma 1.50 • Transitions GEN S","Esf +4.50 a -9 | Cil -6 | Add 1 a 3",C(3712.6,3659.6,3659.6,3499.6,3337.8,3179.6,2599.8)],["Transitions Color Touch","Degradado y entintado",C(3932.6,3879.6,3879.6,3719.6,3557.8,3399.6)]]);
+      grp(E,"Progresivos","Ovation / SmallFit Digital",[["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2912.6,2859.6,2859.6,2699.6,2537.8,2379.6,1799.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2912.6,2859.6,2859.6,2699.6,2537.8,2379.6,1799.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(4512.6,4459.6,4459.6,4299.6,4137.8,3979.6,3399.8)],["Airwear 1.59 • Xperio Polarizado","Gris, Café y Verde",{Optikot:3079.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6",C(2152.6,2099.6,2099.6,1939.6,1777.8,1619.6,1039.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(4152.6,4099.6,4099.6,3939.6,3777.8,3619.6,3039.8)]]);
+      grp(E,"Progresivos","Sight Plus",[["T&L 1.67 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2012.6,1959.6,1959.6,1799.6,1637.8,1479.6,899.8)],["T&L 1.67 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2012.6,1959.6,1959.6,1799.6,1637.8,1479.6,899.8)],["T&L 1.67 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(3412.6,3359.6,3359.6,3199.6,3037.8,2879.6,2299.8)],["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1712.6,1659.6,1659.6,1499.6,1337.8,1179.6,599.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1712.6,1659.6,1659.6,1499.6,1337.8,1179.6,599.8)],["Airwear 1.59 • Fotocromático","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2552.6,2499.6,2499.6,2339.6,2177.8,2019.6,1439.8)],["Airwear 1.59 • Transitions","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(3212.6,3159.6,3159.6,2999.6,2837.8,2679.6,2099.8)],["Airwear 1.59 • Xperio Polarizado","Gris, Café y Verde",{"Crizal Natural Look":3112.6,"Optikot":2579.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1612.6,1559.6,1559.6,1399.6,1237.8,1079.6,499.8)],["Orma 1.50 • Fotocromático","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2112.6,2059.6,2059.6,1899.6,1737.8,1579.6,999.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(3112.6,3059.6,3059.6,2899.6,2737.8,2579.6,1999.8)]]);
+      grp(E,"Progresivos","Sight Lite",[["T&L 1.67 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1805.2,1752.2,1752.2,1592.2,1430.4,1272.2,692.4)],["T&L 1.67 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1805.2,1752.2,1752.2,1592.2,1430.4,1272.2,692.4)],["T&L 1.67 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(3010.8,2957.8,2957.8,2797.8,2636,2477.8,1898)],["Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1538.54,1485.54,1485.54,1325.54,1163.74,1005.54,425.74)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1538.54,1485.54,1485.54,1325.54,1163.74,1005.54,425.74)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2662.8,2609.8,2609.8,2449.8,2288,2129.8,1550)],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(1471.8,1418.8,1418.8,1258.8,1097,938.8,359)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +1 a +3.50",C(2572.8,2519.8,2519.8,2359.8,2198,2039.8,1460)]]);
+      [
+        ["Visión Sencilla Digital","Eyezen Kids / Kids Fit","Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6",C(1912.6,1859.6,1859.6,1699.6,1537.8)],
+        ["Visión Sencilla Digital","Eyezen Start / Start Fit","Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6",C(1912.6,1899.6,1899.6,1739.6,1577.8)],
+        ["Visión Sencilla Digital","Eyezen Start / Start Fit","Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(3212.6,3159.6,3159.6,2999.6,2837.8)],
+        ["Visión Sencilla Digital","Eyezen Start / Start Fit","Transitions Color Touch","Degradado y entintado",C(3032.6,2979.6,2979.6,2819.6,2657.8,2499.6)],
+        ["Visión Sencilla Digital","Eyezen Boost / Boost Fit","Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6",{"Light Scan":1439.8}],
+        ["Visión Sencilla Digital","Eyezen Boost / Boost Fit","Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",{"Light Scan":2639.8}],
+        ["Visión Sencilla Digital","Eyezen Boost / Boost Fit","Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6",{"Light Scan":1199.8}],
+        ["Visión Sencilla Digital","Eyezen Boost / Boost Fit","Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6",{"Light Scan":2239.8}],
+        ["Visión Sencilla Digital","Eyezen Boost / Boost Fit","Transitions Color Touch","Degradado y entintado",{"Light Scan":2459.8}],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6",C(1912.6,1859.6,1859.6,1699.6,1537.8,1379.6,799.8)],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6",C(1912.6,1859.6,1859.6,1699.6,1537.8,1379.6,799.8)],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(3012.6,2959.6,2959.6,2799.6,2637.8,2479.6,1899.8)],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6",C(1812.6,1759.6,1759.6,1599.6,1437.8,1279.6,699.8)],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(2712.6,2659.6,2659.6,2499.6,2337.8,2179.6,1599.8)],
+        ["Visión Sencilla Digital","Lentes KODAK VS Digital","Transitions Color Touch","Degradado y entintado",C(2932.6,2879.6,2879.6,2719.6,2557.8,2399.6)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6",C(1952.6,1899.6,1899.6,1739.6,1577.8,1419.6)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6",C(1952.6,1899.6,1899.6,1739.6,1577.8,1419.6)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(3152.6,3099.6,3099.6,2939.6,2777.8,2619.6,2039.8)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Xtractive II NG","Esf +6 a -10 | Cil -6",C(3312.6,3259.6,3259.6,3099.6,2937.8)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Transitions Mirrors","Optikot cara interna",{Optikot:3479.4}],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Xperio Mirrors","AR cara interna",{Optikot:2779.6}],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Airwear 1.59 • Xperio Polarizado","Gris, Café y Verde",{Optikot:2079.6}],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6",C(1812.6,1759.6,1759.6,1599.6,1437.8,1279.6)],
+        ["Visión Sencilla Digital","Essilor Advans Fit","Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(2752.6,2699.6,2699.6,2539.6,2377.8,2219.6,1639.8)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Blanco","Esf +6 a -10 | Cil -6",C(1952.6,1899.6,1899.6,1739.6,1577.8,1419.6)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6",C(1952.6,1899.6,1899.6,1739.6,1577.8,1419.6)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(3112.6,3059.6,3059.6,2899.6,2737.8,2579.6,1999.8)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Xtractive II NG","Esf +6 a -10 | Cil -6",C(3312.6,3259.6,3259.6,3099.6,2937.8)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Transitions Mirrors","Optikot cara interna",{Optikot:3479.4}],
+        ["Visión Sencilla Digital","Essilor Advans 360","Airwear 1.59 • Xperio Polarizado","Gris, Café y Verde",{Optikot:2079.6}],
+        ["Visión Sencilla Digital","Essilor Advans 360","Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6",C(1812.6,1759.6,1759.6,1599.6,1437.8,1279.6)],
+        ["Visión Sencilla Digital","Essilor Advans 360","Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6",C(2712.6,2659.6,2659.6,2499.6,2337.8,2179.6,1599.8)],
+        ["Control Miopía","Essilor Stellest","Airwear 1.59 • Blanco","0 a -12 | Cil -4 | Comb 12D",{"Crizal Rock":2640}],
+        ["Visión Sencilla Procesada","VS Procesada T&L 1.67","Blanco","+12 a -18 | Cil -8 | Comb -18",C(2552.6,2499.6,2499.6,2339.6,2177.8,2019.6)],
+        ["Visión Sencilla Procesada","VS Procesada T&L 1.67","Blanco GE","Graduación Especial",{"AR Común":3699.8}],
+        ["Visión Sencilla Procesada","VS Procesada T&L 1.67","Transitions GEN S","+12 a -18 | Comb -12",C(3712.6,3659.6,3659.6,3499.6,3337.8,3179.6,2599.8)],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Blanco","+8 a -10 | Comb -10",C(1612.6,1559.6,1559.6,1399.6,1237.8,1079.6,499.8)],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Blue Capture","+8 a -10 | Comb -10",C(1752.6,1699.6,1699.6,1539.6,1377.8,1219.6,639.8)],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Fotocromático G.","+8 a -10 | Comb -10",C(2212.6,2159.6,2159.6,1999.6,1837.8,1679.6,1099.8)],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Transitions GEN S","+8 a -10 | Comb -10",C(2812.6,2759.6,2759.6,2599.6,2437.8,2279.6,1699.8)],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Transitions Mirrors","Optikot cara interna",{Optikot:2919.4}],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Xperio Polarizado","Gris, Café y Verde",{Optikot:1819.6}],
+        ["Visión Sencilla Procesada","VS Procesada Airwear 1.59","Xperio Mirrors Polarizado","Colores",{Optikot:2419.6}],
+        ["Visión Sencilla Procesada","VS Procesada Mid Index","Fotocromático G.","Índice medio",C(1612.6,1559.6,1559.6,1399.6,1237.8,1079.6,499.8)],
+        ["Visión Sencilla Procesada","VS Procesada Orma 1.50","Blanco","+8 a -12 | Comb -10",C(1412.6,1359.6,1359.6,1199.6,1037.8,879.6,299.8)],
+        ["Visión Sencilla Procesada","VS Procesada Orma 1.50","Transitions GEN S","+8 a -12 | Comb -10",C(2412.6,2359.6,2359.6,2199.6,2037.8,1879.6,1299.8)],
+        ["Visión Sencilla Procesada","VS Procesada Color Touch","Transitions Color Touch","Degradado y entintado",C(2631.8,2578.8,2578.8,2418.8,2257,2098.8)],
+        ["Visión Sencilla Procesada","VS Procesada Xperio","Orma 1.50 • Café, Gris, Verde","Polarizado",{Optikot:1419.6}],
+        ["Bifocal / Ocupacional","Interview 1.50","Blanco • Ocupacional","Procesada",C(1752.6,1699.6,1699.6,1539.6,1377.8,1219.6,639.8)],
+        ["Bifocal / Ocupacional","Blended Orma 1.50","Blanco • Invisible","Procesada",C(1512.6,1459.6,1459.6,1299.6,1137.8,979.6,399.8)],
+        ["Bifocal / Ocupacional","FT 28 Orma 1.50","Blanco • Flat-Top 28","Procesada",C(1512.6,1459.6,1459.6,1299.6,1137.8,979.6,399.8)],
+        ["Bifocal / Ocupacional","FT 28 Orma 1.50","Transitions GEN8 • Flat-Top 28","Procesada",C(3152.6,3099.6,3099.6,2939.6,2777.8,2619.6,2039.8)],
+        ["Bifocal / Ocupacional","FT 28 Gentex 1.59","Blanco • Policarbonato","Procesada",C(1812.6,1759.6,1759.6,1599.6,1437.8,1279.6,699.8)],
+        ["Graduaciones Especiales","SV Thin & Lite 1.67","Graduación Especial","Esf +12 a -25 | Cil -9 | Comb -25",{"AR Convencional HMC+":3699.8}],
+        ["Graduaciones Especiales","SV Policarbonato 1.59 Esf.","Graduación Especial","Esf +10 a -20 | Cil -8 | Comb -20",{"AR Convencional HMC+":1899.8}],
+        ["Graduaciones Especiales","BF Flat Top 28 Gentex 1.59","Graduación Especial Bifocal","Esf +10 a -20 | Cil -8 | Comb -20",{"AR Convencional HMC+":2699.8}],
+        ["Tratamientos","Tratamiento Crizal Natural Look","Solo tratamiento AR","Estética avanzada",{"Solo Tratamiento":1112.8}],
+        ["Tratamientos","Tratamiento Crizal Prevencia","Solo tratamiento AR","Luz azul-violeta + UV",{"Solo Tratamiento":1059.8}],
+        ["Tratamientos","Tratamiento Crizal Sapphire HR","Solo tratamiento AR","Máxima eficiencia AR",{"Solo Tratamiento":1059.8}],
+        ["Tratamientos","Tratamiento Crizal Rock","Solo tratamiento AR","Alta resistencia a rayas",{"Solo Tratamiento":899.8}],
+        ["Tratamientos","Tratamiento Crizal Easy Pro","Solo tratamiento AR","Facilidad de limpieza",{"Solo Tratamiento":738}],
+        ["Tratamientos","Tratamiento Optikot","Solo tratamiento AR","AR estándar",{"Solo Tratamiento":579.8}],
+        ["Terminadas","Terminada T&L 1.67 Asf BCT NG","Crizal Sapphire HR • Blue","Stock Crizal",{Terminada:1639.8}],
+        ["Terminadas","Terminada Airwear 1.59 Asf BCT NG","Crizal Sapphire HR • Blue","Stock Crizal",{Terminada:1299.8}],
+        ["Terminadas","Terminada Airwear 1.59 Asf","Crizal Prevencia UV • Blue","Stock Crizal",{Terminada:1299.8}],
+        ["Terminadas","Terminada Airwear 1.59 Asf BCT NG","Crizal Rock / Easy Pro • Blue","Stock Crizal",{"Crizal Rock":999.8,"Crizal Easy Pro":999.8}],
+        ["Terminadas","Terminada Orma 1.50 Esf BCT NG","Crizal Sapphire HR • Blue","Stock Crizal",{Terminada:799.8}],
+        ["Terminadas","Terminada Orma 1.50 Esf BCT NG","Crizal Rock / Easy Pro • Blue","Stock Crizal",{"Crizal Rock":599.8,"Crizal Easy Pro":599.8}],
+        ["Terminadas","Terminada Orma 1.50 FSV Esf Bct Ng","Crizal Natural Look • Blue","Stock Crizal",{Terminada:839.8}],
+        ["Terminadas","Terminada Airwear 1.59 FSV Asf Bct Ng","Crizal Natural Look • Blue","Stock Crizal",{Terminada:1364.8}],
+        ["Terminadas","Terminada Orma 1.50 FSV Bct Ng Tgns","Crizal Natural Look • Transitions","Stock Transitions",{Terminada:1994.8}],
+        ["Terminadas","Terminada Airwear 1.59 FSV Asf Tgns","Crizal Natural Look • Transitions","Stock Transitions",{Terminada:2561.8}],
+        ["Terminadas","FSV Osa Lite 1.56 Esf Anti-rayas","Mid Index 1.56 • Blanco","Stock",{Terminada:163.8}],
+        ["Terminadas","FSV Policarbonato PDQ 1.59 Esf TFL Trio","Airwear 1.59 • Blanco","Stock",{Terminada:299.8}],
+        ["Terminadas","FSV Orma 1.50 Esf UNC","Orma 1.50 • Blanco","Stock",{Terminada:70}],
+        ["Terminadas","FSV Orma 1.50 Esf Trio","Orma 1.50 • Blanco","Stock",{Terminada:162}],
+        ["Terminadas","FSV Policarbonato 1.59 Esf HC","Airwear 1.59 • Blanco","Stock",{Terminada:179.8}],
+        ["Terminadas","FSV Policarbonato 1.59 Esf Anti-rayas","Airwear 1.59 • Blanco","Stock",{Terminada:239.8}],
+        ["Terminadas","FSV 1.56 Esf Fotocromático Gris","Mid Index 1.56 • Fotocromático","Stock",{Terminada:299.8}],
+        ["Terminadas","Terminados Transitions Airwear 1.59","Stock Transitions","Gris",{"Crizal Sapphire":2439.8,"Anti Rayas":1399.8}],
+        ["Terminadas","Terminados Transitions Orma 1.50","Stock Transitions","Gris y Café",{"Crizal Sapphire":1899.8,"Anti Rayas":899.8}],
+        ["Terminadas","Terminados Xperio Airwear 1.59","Polarizado / Mirror","Clásicos y Mirror",{Polarizado:699.8,"Mirror Anti-Reflejante":799.8}],
+        ["Terminadas","Terminados Xperio Orma 1.50","Polarizado Clásico","Gris, Café, Verde",{Polarizado:599.8}],
+        ["Terminadas","Terminados Blue Light Airwear 1.59","FSV Esf BCT NG HMC+ • Blue","Anti-Reflejante",{"Anti-Reflejante":219.8}],
+        ["Terminadas","Terminados Blue Light Medio Índice 1.56","FSV SW 1.56 Clear BCT HMC+ • Blue","Anti-Reflejante",{"Anti-Reflejante":219.8}],
+        ["Terminadas","Terminadas KODAK HMC","Mid Index 1.56 / Airwear 1.59 • Blanco","Disp +4 a -6 | Cil -2",{"Mid Index 1.56":199.8,"Airwear 1.59":259.8}],
+        ["Terminadas","Terminadas KODAK No Reflex Blue","Mid Index 1.56 / Airwear 1.59 • Blue","Disp +4 a -6 | Cil -2",{"Mid Index 1.56":279.8,"Airwear 1.59":339.8}],
+        ["Terminadas","Terminadas KODAK City","Mid Index 1.56 / Airwear 1.59 • Blanco","Disp +4 a -6 | Cil -2",{"Mid Index 1.56":379.8,"Airwear 1.59":439.8}]
+      ].forEach(d=>E(...d));
+
+      // ZEISS
+      const zR={"1.74":"Esf -20 a +16 | Cil -6 | Comb 20D","1.67":"Esf -12 a +8 | Cil -6 | Comb 12D","1.6":"Esf -10 a +6 | Cil -6 | Comb 10D","1.59":"Esf -10 a +6 | Cil -6 | Comb 10D","1.5":"Esf -7 a +6 | Cil -4 | Comb 6D"};
+      const z4=(nm,rows)=>rows.forEach(([i,d,a,b,c,e])=>Z("Progresivos",nm,`${i} ${d}`,`${zR[i]} | Add +0.75 a ${i==="1.5"?"+3":"+4"}`,Z4(a,b,c,e)));
+      const z2=(cat,nm,k1,k2,addTxt,rows)=>rows.forEach(([i,d,a,b])=>Z(cat,nm,`${i} ${d}`,zR[i]+addTxt,Z2(a,b,k1,k2)));
+
+      z4("ZEISS ClearMind Progresivo",[["1.74","BlueGuard • DV Gold",7251,5971,5566,4582],["1.74","BlueGuard • DV Platinum",7251,5971,5566,4582],["1.74","Blanco • DV Gold",7138,5870,5465,4448],["1.74","Blanco • DV Platinum",7138,5870,5465,4448],["1.67","BlueGuard • DV Gold",7025,5733,5070,3546],["1.67","BlueGuard • DV Platinum",7025,5733,5070,3546],["1.67","Blanco • DV Gold",6911,5620,4957,3451],["1.67","Blanco • DV Platinum",6911,5620,4957,3451],["1.67","Blanco • DV Silver",6843,5552,4888,3383],["1.67","PhotoFusion X • DV Gold",7251,5960,5297,3791],["1.67","PhotoFusion X • DV Platinum",7251,5960,5297,3791],["1.67","PhotoFusion X • DV Silver",7183,5892,5228,3722],["1.67","Polarizado • DV Sun",7070,5778,5115,3609],["1.6","BlueGuard • DV Gold",6503,4901,4435,3156],["1.6","BlueGuard • DV Platinum",6503,4901,4435,3156],["1.6","Blanco • DV Gold",6390,4787,4322,3059],["1.6","Blanco • DV Platinum",6390,4787,4322,3059],["1.6","Blanco • DV Silver",6322,4719,4255,2991],["1.6","PhotoFusion X • DV Gold",6730,5127,4662,3399],["1.6","PhotoFusion X • DV Platinum",6730,5127,4662,3399],["1.6","PhotoFusion X • DV Silver",6662,5059,4595,3331],["1.6","Polarizado • DV Sun",6548,4946,4481,3218],["1.5","BlueGuard • DV Gold",5869,4555,4034,2572],["1.5","BlueGuard • DV Platinum",5869,4555,4034,2572],["1.5","Blanco • DV Gold",5755,4442,3920,2476],["1.5","Blanco • DV Platinum",5755,4442,3920,2476],["1.5","Blanco • DV Silver",5687,4374,3852,2408],["1.5","PhotoFusion X • DV Gold",6096,4782,4260,2816],["1.5","PhotoFusion X • DV Platinum",6096,4782,4260,2816],["1.5","PhotoFusion X • DV Silver",6028,4714,4192,2748],["1.5","Polarizado • DV Sun",5915,4600,4079,2635]]);
+      z2("Visión Sencilla Digital","ZEISS ClearMind Digital","Digital Individual 3","Digital"," | Add +0.50 a +1.25",[["1.67","BlueGuard • DV Gold",2917,2261],["1.67","BlueGuard • DV Platinum",2917,2261],["1.67","Blanco • DV Gold",2804,2147],["1.67","Blanco • DV Platinum",2804,2147],["1.67","Blanco • DV Silver",2736,2079],["1.67","PhotoFusion X • DV Gold",3144,2487],["1.67","PhotoFusion X • DV Platinum",3144,2487],["1.67","PhotoFusion X • DV Silver",3076,2419],["1.67","Polarizado • DV Sun",2962,2306],["1.6","BlueGuard • DV Gold",2063,1887],["1.6","BlueGuard • DV Platinum",2063,1887],["1.6","Blanco • DV Gold",1949,1772],["1.6","Blanco • DV Platinum",1949,1772],["1.6","Blanco • DV Silver",1881,1705],["1.6","PhotoFusion X • DV Gold",2289,2113],["1.6","PhotoFusion X • DV Platinum",2289,2113],["1.6","PhotoFusion X • DV Silver",2221,2045],["1.6","Polarizado • DV Sun",2108,1932],["1.5","BlueGuard • DV Gold",1660,1467],["1.5","BlueGuard • DV Platinum",1660,1467],["1.5","Blanco • DV Gold",1547,1354],["1.5","Blanco • DV Platinum",1547,1354],["1.5","Blanco • DV Silver",1478,1286],["1.5","PhotoFusion X • DV Gold",1887,1694],["1.5","PhotoFusion X • DV Platinum",1887,1694],["1.5","PhotoFusion X • DV Silver",1818,1626],["1.5","Polarizado • DV Sun",1705,1513]]);
+      z2("Visión Sencilla Digital","ZEISS ClearMind Visión Sencilla","Individual 3","Visión Sencilla","",[["1.74","BlueGuard • DV Gold",3080,2670],["1.74","BlueGuard • DV Platinum",3080,2670],["1.74","Blanco • DV Gold",3010,2600],["1.74","Blanco • DV Platinum",3010,2600],["1.67","BlueGuard • DV Gold",3003,2000],["1.67","BlueGuard • DV Platinum",3003,2000],["1.67","Blanco • DV Gold",2890,1887],["1.67","Blanco • DV Platinum",2890,1887],["1.67","Blanco • DV Silver",2822,1818],["1.67","PhotoFusion X • DV Gold",3230,2226],["1.67","PhotoFusion X • DV Platinum",3230,2226],["1.67","PhotoFusion X • DV Silver",3161,2158],["1.67","Polarizado • DV Sun",3048,2045],["1.6","BlueGuard • DV Gold",2039,1563],["1.6","BlueGuard • DV Platinum",2039,1563],["1.6","Blanco • DV Gold",1926,1461],["1.6","Blanco • DV Platinum",1926,1461],["1.6","Blanco • DV Silver",1858,1383],["1.6","PhotoFusion X • DV Gold",2266,1791],["1.6","PhotoFusion X • DV Platinum",2266,1791],["1.6","PhotoFusion X • DV Silver",2198,1723],["1.6","Polarizado • DV Sun",2085,1609],["1.5","BlueGuard • DV Gold",1694,1349],["1.5","BlueGuard • DV Platinum",1694,1349],["1.5","Blanco • DV Gold",1581,1235],["1.5","Blanco • DV Platinum",1581,1235],["1.5","Blanco • DV Silver",1513,1167],["1.5","PhotoFusion X • DV Gold",1921,1575],["1.5","PhotoFusion X • DV Platinum",1921,1575],["1.5","PhotoFusion X • DV Silver",1852,1507],["1.5","Polarizado • DV Sun",1739,1394]]);
+      z4("ZEISS SmartLife Progresivo",[["1.74","BlueGuard • DV Gold",6592,5428,5060,4165],["1.74","BlueGuard • DV Platinum",6592,5428,5060,4165],["1.74","Blanco • DV Gold",6489,5336,4968,4080],["1.74","Blanco • DV Platinum",6489,5336,4968,4080],["1.67","BlueGuard • DV Gold",6386,5212,4609,3224],["1.67","BlueGuard • DV Platinum",6386,5212,4609,3224],["1.67","Blanco • DV Gold",6283,5109,4506,3137],["1.67","Blanco • DV Platinum",6283,5109,4506,3137],["1.67","Blanco • DV Silver",6221,5047,4444,3075],["1.67","PhotoFusion X • DV Gold",6592,5418,4815,3446],["1.67","PhotoFusion X • DV Platinum",6592,5418,4815,3446],["1.67","PhotoFusion X • DV Silver",6530,5356,4753,3384],["1.67","Polarizado • DV Sun",6427,5253,4650,3281],["1.6","BlueGuard • DV Gold",5912,4455,4032,2869],["1.6","BlueGuard • DV Platinum",5912,4455,4032,2869],["1.6","Blanco • DV Gold",5809,4352,3929,2781],["1.6","Blanco • DV Platinum",5809,4352,3929,2781],["1.6","Blanco • DV Silver",5747,4290,3868,2719],["1.6","PhotoFusion X • DV Gold",6118,4661,4238,3090],["1.6","PhotoFusion X • DV Platinum",6118,4661,4238,3090],["1.6","PhotoFusion X • DV Silver",6056,4599,4177,3028],["1.6","Polarizado • DV Sun",5953,4496,4074,2925],["1.5","BlueGuard • DV Gold",5335,4141,3667,2338],["1.5","BlueGuard • DV Platinum",5335,4141,3667,2338],["1.5","Blanco • DV Gold",5232,4038,3564,2251],["1.5","Blanco • DV Platinum",5232,4038,3564,2251],["1.5","Blanco • DV Silver",5170,3976,3502,2189],["1.5","PhotoFusion X • DV Gold",5542,4347,3873,2560],["1.5","PhotoFusion X • DV Platinum",5542,4347,3873,2560],["1.5","PhotoFusion X • DV Silver",5480,4285,3811,2498],["1.5","Polarizado • DV Sun",5377,4182,3708,2395]]);
+      z2("Visión Sencilla Digital","ZEISS Digital SmartLife","Digital Individual 3","Digital"," | Add +0.50 a +1.25",[["1.67","BlueGuard • DV Gold",2652,2055],["1.67","BlueGuard • DV Platinum",2652,2055],["1.67","Blanco • DV Gold",2549,1952],["1.67","Blanco • DV Platinum",2549,1952],["1.67","Blanco • DV Silver",2487,1890],["1.67","PhotoFusion X • DV Gold",2858,2261],["1.67","PhotoFusion X • DV Platinum",2858,2261],["1.67","PhotoFusion X • DV Silver",2796,2199],["1.67","Polarizado • DV Sun",2693,2096],["1.6","BlueGuard • DV Gold",1875,1715],["1.6","BlueGuard • DV Platinum",1875,1715],["1.6","Blanco • DV Gold",1772,1611],["1.6","Blanco • DV Platinum",1772,1611],["1.6","Blanco • DV Silver",1710,1550],["1.6","PhotoFusion X • DV Gold",2081,1921],["1.6","PhotoFusion X • DV Platinum",2081,1921],["1.6","PhotoFusion X • DV Silver",2019,1859],["1.6","Polarizado • DV Sun",1916,1756],["1.5","BlueGuard • DV Gold",1509,1334],["1.5","BlueGuard • DV Platinum",1509,1334],["1.5","Blanco • DV Gold",1406,1231],["1.5","Blanco • DV Platinum",1406,1231],["1.5","Blanco • DV Silver",1344,1169],["1.5","PhotoFusion X • DV Gold",1715,1540],["1.5","PhotoFusion X • DV Platinum",1715,1540],["1.5","PhotoFusion X • DV Silver",1653,1478],["1.5","Polarizado • DV Sun",1550,1375]]);
+      z2("Visión Sencilla Digital","ZEISS SmartLife Visión Sencilla","Individual 3","Visión Sencilla","",[["1.74","BlueGuard • DV Gold",2364,2532],["1.74","BlueGuard • DV Platinum",2364,2532],["1.74","Blanco • DV Gold",2364,2467],["1.74","Blanco • DV Platinum",2364,2467],["1.67","BlueGuard • DV Gold",2730,1818],["1.67","BlueGuard • DV Platinum",2730,1818],["1.67","Blanco • DV Gold",2627,1715],["1.67","Blanco • DV Platinum",2627,1715],["1.67","Blanco • DV Silver",2565,1653],["1.67","PhotoFusion X • DV Gold",2936,2024],["1.67","PhotoFusion X • DV Platinum",2936,2024],["1.67","PhotoFusion X • DV Silver",2874,1962],["1.67","Polarizado • DV Sun",2771,1859],["1.6","BlueGuard • DV Gold",1854,1421],["1.6","BlueGuard • DV Platinum",1854,1421],["1.6","Blanco • DV Gold",1751,1319],["1.6","Blanco • DV Platinum",1751,1319],["1.6","Blanco • DV Silver",1689,1257],["1.6","PhotoFusion X • DV Gold",2060,1628],["1.6","PhotoFusion X • DV Platinum",2060,1628],["1.6","PhotoFusion X • DV Silver",1998,1566],["1.6","Polarizado • DV Sun",1895,1463],["1.5","BlueGuard • DV Gold",1540,1226],["1.5","BlueGuard • DV Platinum",1540,1226],["1.5","Blanco • DV Gold",1437,1123],["1.5","Blanco • DV Platinum",1437,1123],["1.5","Blanco • DV Silver",1375,1061],["1.5","PhotoFusion X • DV Gold",1746,1432],["1.5","PhotoFusion X • DV Platinum",1746,1432],["1.5","PhotoFusion X • DV Silver",1684,1370],["1.5","Polarizado • DV Sun",1581,1267]]);
+      Z("Graduaciones Especiales","ZEISS Progresivo Ind. 3 Filtro Medicinal","1.50 Platinum • Marrón/Naranja/Azul","60/80/90, 540/460/580, 451/452/Z1",{Par:5732,"KIT de filtros":17950});
+      Z("Graduaciones Especiales","ZEISS Ind. 3 VS Filtro Medicinal","1.50 • Marrón/Naranja/Azul","60/80/90, 540/460/580, 451/452/Z1",{Par:1937});
+      [
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.74","BlueGuard • UVProtect",zR["1.74"],{"DV Gold":3140,"DV Platinum":3140}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.74","Blanco • UVProtect",zR["1.74"],{"DV Gold":3060,"DV Platinum":3060}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.67","BlueGuard • Alto Índice",zR["1.67"],{"DV Gold":2276,"DV Platinum":2276}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.67","Blanco • Alto Índice",zR["1.67"],{"DV Gold":2173,"DV Platinum":2173,"DV Silver":2112}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.67","PhotoFusion X • Alto Índice",zR["1.67"],{"DV Gold":2482,"DV Platinum":2482,"DV Silver":2421}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.6","BlueGuard • Orgánico",zR["1.6"],{"DV Gold":1638,"DV Platinum":1638}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.6","Blanco • Orgánico",zR["1.6"],{"DV Gold":1535,"DV Platinum":1535,"DV Silver":1473}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.6","PhotoFusion X • Orgánico",zR["1.6"],{"DV Gold":1844,"DV Platinum":1844,"DV Silver":1782}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.5","BlueGuard • Orgánico",zR["1.5"],{"DV Gold":1380,"DV Platinum":1380}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.5","Blanco • Orgánico",zR["1.5"],{"DV Gold":1277,"DV Platinum":1277,"DV Silver":1215}],
+        ["Visión Sencilla Digital","ZEISS SmartLife Young 1.5","PhotoFusion X • Orgánico",zR["1.5"],{"DV Gold":1586,"DV Platinum":1586,"DV Silver":1524}],
+        ["Control Miopía","ZEISS MyoCare (Hasta 9 años)","1.59 Policarbonato • Blanco","Neutro a -9 | Cil -6 | Comb 9D",{"DV Platinum":2070}],
+        ["Control Miopía","ZEISS MyoCare S (10+ años)","1.59 Policarbonato • Blanco","Neutro a -9 | Cil -6 | Comb 9D",{"DV Platinum":2070}],
+        ["Progresivos","ZEISS DriveSafe 1.67","Blanco • DV DriveSafe",zR["1.67"],{Progresivo:4954,"Visión Sencilla":1902}],
+        ["Progresivos","ZEISS DriveSafe 1.67","PhotoFusion X • DV DriveSafe",zR["1.67"],{Progresivo:5263,"Visión Sencilla":2208}],
+        ["Progresivos","ZEISS DriveSafe 1.59","Blanco • DV DriveSafe",zR["1.59"]+" | Term 1.6",{Progresivo:4748,"Visión Sencilla":1428,Terminado:644}],
+        ["Progresivos","ZEISS DriveSafe 1.59","PhotoFusion X • DV DriveSafe",zR["1.59"],{Progresivo:5057,"Visión Sencilla":1734}],
+        ["Progresivos","ZEISS DriveSafe 1.5","Blanco • DV DriveSafe",zR["1.5"],{Progresivo:3966,"Visión Sencilla":954}],
+        ["Progresivos","ZEISS DriveSafe 1.5","PhotoFusion X • DV DriveSafe",zR["1.5"],{Progresivo:4275,"Visión Sencilla":1260}],
+        ["Tratamientos","Tintes ZEISS Urban / Active","Adicional SmartLife Ind 3 / Superb Prog","Índices 1.5, 1.6 o 1.67",{Adicional:500}],
+        ["Tratamientos","ZEISS DuraVision Flash Mirror","Adicional sobre PhotoFusion X (5 colores)","Amber, Diamond, Sapphire, Ruby, Jade",{Adicional:500}],
+        ["Progresivos","ZEISS AdaptiveSun Progresivo","1.67 • AdaptiveSun • DV Sun","Esf +8 a -12 | Cil -6 | Comb 12D",{"Individual 3":7203,Superb:6494}],
+        ["Progresivos","ZEISS AdaptiveSun Progresivo","1.6 • AdaptiveSun • DV Sun","Esf +6 a -10 | Cil -6 | Comb 10D",{"Individual 3":6636,Superb:5539}],
+        ["Progresivos","ZEISS AdaptiveSun Prog Polarizado","1.6 • Polarizado • DV Sun","Esf +6 a -10 | Cil -6 | Comb 10D",{"Individual 3":6967,Superb:5906}],
+        ["Visión Sencilla Digital","ZEISS AdaptiveSun VS","1.67 • AdaptiveSun • DV Sun","Esf +8 a -12 | Cil -6 | Comb 12D",{"Individual 3":4961}],
+        ["Visión Sencilla Digital","ZEISS AdaptiveSun VS","1.6 • AdaptiveSun • DV Sun","Esf +6 a -10 | Cil -6 | Comb 10D",{"Individual 3":4158}],
+        ["Visión Sencilla Digital","ZEISS AdaptiveSun VS Polarizado","1.6 • Polarizado • DV Sun","Esf +6 a -10 | Cil -6 | Comb 10D",{"Individual 3":4725}],
+        ["Visión Sencilla Digital","ZEISS EnergizeMe 1.67","BlueGuard (+0.4D descanso)",zR["1.67"],{"DV Gold":1457,"DV Platinum":1457}],
+        ["Visión Sencilla Digital","ZEISS EnergizeMe 1.6","BlueGuard (+0.4D descanso)",zR["1.6"],{"DV Gold":1360,"DV Platinum":1360}],
+        ["Visión Sencilla Digital","ZEISS EnergizeMe 1.5","BlueGuard (+0.4D descanso)",zR["1.5"],{"DV Gold":968,"DV Platinum":968}],
+        ["Terminadas","ZEISS ClearView Terminado 1.67","ClearView / BlueGuard","Esf +3 a +6 / -6.25 a -10",{"DV Gold":762,"DV Platinum":762}],
+        ["Terminadas","ZEISS ClearView Terminado 1.6","ClearView / BlueGuard","Esf +4 a -6 | Cil hasta -3",{"DV Gold":669,"DV Platinum":669,"DV Silver":566}],
+        ["Terminadas","ZEISS ClearView Terminado 1.6 PFX","PhotoFusion X (Gris)","Esf +4 a -4 | Cil -2",{"DV Gold":953,"DV Platinum":953}],
+        ["Terminadas","ZEISS ClearView Terminado 1.59","ClearView / Blanco","Esf +4 a -6 | Cil -2",{"DV Platinum":649}],
+        ["Terminadas","ZEISS ClearView Terminado 1.5","ClearView / BlueGuard","Esf +4 a -4 | Cil -2",{"DV Gold":603,"DV Platinum":603,"DV Chrome":340}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.67","ClearView / BlueGuard","Esf -10 a +6 | Cil -4",{"DV Gold":1633,"DV Platinum":1633}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.67 PFX","PhotoFusion X","Esf -10 a +6 | Cil -4",{"DV Gold":1988,"DV Platinum":1988}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.6","ClearView / BlueGuard","Esf -10 a +6 | Cil -4",{"DV Gold":1370,"DV Platinum":1370}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.6 Blanco","ClearView / Blanco","Esf -10 a +6 | Cil -4",{"DV Gold":1308,"DV Platinum":1308}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.6 PFX","PhotoFusion X","Esf -10 a +6 | Cil -4",{"DV Gold":2235,"DV Platinum":2235}],
+        ["Visión Sencilla Procesada","ZEISS ClearView Procesado 1.5","ClearView / BlueGuard","Esf -6 a +5 | Cil -4",{"DV Gold":1045,"DV Platinum":1045}]
+      ].forEach(d=>Z(...d));
+
+      grp(Z,"Progresivos","ZEISS Precision / OfficeLens",[
+        ["1.67 BlueGuard • DV Gold",zR["1.67"],{"Classic (Progresivo)":2905,"OfficeLens (Oficina)":1567}],["1.67 BlueGuard • DV Platinum",zR["1.67"],{"Classic (Progresivo)":2905,"OfficeLens (Oficina)":1567}],
+        ["1.67 Blanco • DV Gold",zR["1.67"],{"Classic (Progresivo)":2797}],["1.67 Blanco • DV Platinum",zR["1.67"],{"Classic (Progresivo)":2797}],["1.67 Blanco • DV Silver",zR["1.67"],{"Classic (Progresivo)":2735}],
+        ["1.67 PhotoFusion X • DV Gold",zR["1.67"],{"Classic (Progresivo)":3107}],["1.67 PhotoFusion X • DV Platinum",zR["1.67"],{"Classic (Progresivo)":3107}],["1.67 PhotoFusion X • DV Silver",zR["1.67"],{"Classic (Progresivo)":3044}],
+        ["1.59 BlueGuard • DV Gold",zR["1.59"],{"Classic (Progresivo)":2132,"OfficeLens (Oficina)":1246}],["1.59 BlueGuard • DV Platinum",zR["1.59"],{"Classic (Progresivo)":2132,"OfficeLens (Oficina)":1246}],
+        ["1.59 Blanco • DV Gold",zR["1.59"],{"Classic (Progresivo)":2029}],["1.59 Blanco • DV Platinum",zR["1.59"],{"Classic (Progresivo)":2029}],["1.59 Blanco • DV Silver",zR["1.59"],{"Classic (Progresivo)":1967}],
+        ["1.59 PhotoFusion X • DV Gold",zR["1.59"],{"Classic (Progresivo)":2338}],["1.59 PhotoFusion X • DV Platinum",zR["1.59"],{"Classic (Progresivo)":2338}],["1.59 PhotoFusion X • DV Silver",zR["1.59"],{"Classic (Progresivo)":2276}],["1.59 Polarizado • DV Sun",zR["1.59"],{"Classic (Progresivo)":2173}],
+        ["1.5 BlueGuard • DV Gold",zR["1.5"],{"Classic (Progresivo)":1715,"OfficeLens (Oficina)":1138}],["1.5 BlueGuard • DV Platinum",zR["1.5"],{"Classic (Progresivo)":1715,"OfficeLens (Oficina)":1138}],
+        ["1.5 Blanco • DV Gold",zR["1.5"],{"Classic (Progresivo)":1607}],["1.5 Blanco • DV Platinum",zR["1.5"],{"Classic (Progresivo)":1607}],["1.5 Blanco • DV Silver",zR["1.5"],{"Classic (Progresivo)":1545}],
+        ["1.5 PhotoFusion X • DV Gold",zR["1.5"],{"Classic (Progresivo)":1916}],["1.5 PhotoFusion X • DV Platinum",zR["1.5"],{"Classic (Progresivo)":1916}],["1.5 PhotoFusion X • DV Silver",zR["1.5"],{"Classic (Progresivo)":1854}],["1.5 Polarizado • DV Sun",zR["1.5"],{"Classic (Progresivo)":1751}]
+      ]);
+      grp(Z,"Progresivos","ZEISS Light",[
+        ["1.59 Blanco • DV BlueProtect","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2347,"Light 3D":2058,"Light D":1565}],["1.59 Blanco • DV Silver","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2285,"Light 3D":1996,"Light D":1503}],["1.59 Blanco • DV Chrome","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2258,"Light 3D":1969,"Light D":1476}],["1.59 Blanco • Sin Tratamiento","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2179,"Light 3D":1890,"Light D":1397}],
+        ["1.59 PhotoFusion X • DV Silver","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2596,"Light 3D":2311,"Light D":1901}],["1.59 PhotoFusion X • DV Chrome","Esf -10 a +6 | Cil -6 | Add +1 a +3",{"Light 3DV":2569,"Light 3D":2284,"Light D":1874}],
+        ["1.5 Blanco • DV BlueProtect","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1837,"Light 3D":1664,"Light D":1061}],["1.5 Blanco • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1775,"Light 3D":1602,"Light D":999}],["1.5 Blanco • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1748,"Light 3D":1575,"Light D":972}],["1.5 Blanco • Sin Tratamiento","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1669,"Light 3D":1496,"Light D":893}],
+        ["1.5 PhotoFusion X • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2086,"Light 3D":1917,"Light D":1335}],["1.5 PhotoFusion X • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2059,"Light 3D":1890,"Light D":1308}]
+      ]);
+
+      // SHAMIR + CBD
+      S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blanco DRIVER MOON","Esf -8 a +6 | Cil -6 | Add +0.75 a +3.50",{"AR Glacier Expression":6669,"AR Glacier Expression + Tinte":6739});
+      S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blue Zero DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":6785});
+      S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Polarizado DRIVER SUN","Esf -8 a +6 | Cil -6",{"AR Glacier SUN":8255});
+      S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Transitions GEN S MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":9085});
+      [["1.49 CR-39 • Blanco",3079,2509],["1.49 CR-39 • Blue Zero",3129,2625],["1.49 CR-39 • Photo Graph",5659,4529],["1.49 CR-39 • Transitions GEN S",6079,4999],["1.59 Poly Plus • Blanco",4619,3815],["1.59 Poly Plus • Blue Zero",4725,3885],["1.59 Poly Plus • Photo Graph",6689,5479],["1.59 Poly Plus • Transitions GEN S",6815,6089],["1.59 Poly Plus • Polarizado",6059,4949],["1.59 Poly Plus • DriveWear (Foto/Pol)",7049,5965],["1.74 Ultra Thin • Blanco (AR Expression)",5449,4339]]
+        .forEach(([m,a,b])=>S("Progresivos","Shamir Autograph Intelligence 2.0 / IIID",m,"Alt 11mm | Comb 12D | Add +0.75 a +3.50/+4",{"Autograph Intelligence 2.0":a,"Autograph IIID":b}));
+      [["1.49 CR-39 • Blanco",1765,1459],["1.49 CR-39 • Blue Zero",1879,1609],["1.49 CR-39 • Photo Graph",4139,3779],["1.49 CR-39 • Transitions GEN S",4515,4095],["1.59 Poly Plus • Blanco",3079,2795],["1.59 Poly Plus • Blue Zero",3169,2859],["1.59 Poly Plus • Photo Graph",4695,4329],["1.59 Poly Plus • Transitions GEN S",4749,4515],["1.59 Poly Plus • Polarizado",4675,4419],["1.59 Poly Plus • DriveWear (Foto/Pol)",5579,null]]
+        .forEach(([m,a,b])=>S("Progresivos","Shamir InTouch UX / Urban",m,"Comb 12D/9D | Add +0.75 a +3.50",b?{"InTouch UX":a,"Urban":b}:{"InTouch UX":a}));
+      [["1.59 Poly Plus • Blanco",3569],["1.59 Poly Plus • Photo Graph",4949],["1.59 Poly Plus • Transitions GEN S",5725],["1.59 Poly Plus • Polarizado",4769],["1.59 Poly Plus • DriveWear (Foto/Pol)",6545]]
+        .forEach(([m,v])=>S("Ocupacionales","Shamir Attitude III Sport / Fashion",m,"Esf -5 a +4 | Cil -4 | Comb 7D",{"Attitude III Sport":v,"Attitude III Fashion":v}));
+      S("Ocupacionales","Shamir Computer & WorkSpace / New Relax","1.49 CR-39 • Blanco","Ocupacional / Relajación visual",{"Computer & WorkSpace":1049,"New Relax (AR Expression)":1389});
+      S("Ocupacionales","Shamir Computer & WorkSpace / New Relax","1.49 CR-39 • Blue Zero","Ocupacional / Relajación visual",{"Computer & WorkSpace":1175,"New Relax (AR Expression)":1479});
+      S("Ocupacionales","Shamir New Relax (AR Glacier Expression)","1.49 CR-39 • Photo Graph","Edad 18-40 | +0.50 a +0.80",{"New Relax":2509});
+      S("Ocupacionales","Shamir Computer & WorkSpace / New Relax","1.59 Poly Plus • Blanco","Ocupacional / Relajación visual",{"Computer & WorkSpace":1879,"New Relax (AR Expression)":1659});
+      S("Ocupacionales","Shamir Computer & WorkSpace / New Relax","1.59 Poly Plus • Blue Zero","Ocupacional / Relajación visual",{"Computer & WorkSpace":1995,"New Relax (AR Expression)":1785});
+      S("Ocupacionales","Shamir New Relax (AR Glacier Expression)","1.59 Poly Plus • Photo Graph","Edad 18-40 | +0.50 a +0.80",{"New Relax":3045});
+      [["1.49 CR-39 • Blanco",{Duo:1069,"Flat-Top 28":439}],["1.49 CR-39 • Blue Zero",{Duo:1175}],["1.49 CR-39 • Photo Graph",{Duo:1869}],["1.49 CR-39 • Transitions GEN S",{Duo:2259,"Flat-Top 28":2375}],["1.59 Poly Plus • Blanco",{Duo:1229,"Flat-Top 28":1155}],["1.59 Poly Plus • Blue Zero",{Duo:1365}],["1.59 Poly Plus • Photo Graph",{Duo:3209}],["1.59 Poly Plus • Transitions GEN S",{Duo:3569}],["1.59 Poly Plus • Polarizado",{Duo:3179}],["1.59 Poly Plus • DriveWear (Foto/Pol)",{Duo:3779}],["1.74 Ultra Thin • Blanco (AR Expression)",{Duo:3779}]]
+        .forEach(([m,p])=>S("Bifocal / Ocupacional","Shamir Bifocales Duo / Flat-Top 28",m,"Comb 12D | Add +0.75 a +3.50",p));
+      S("Visión Sencilla Digital","Shamir Driver Intelligence VS","1.59 Poly Plus • Blanco DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":2729,"AR Glacier Expression + Tinte":2805});
+      S("Visión Sencilla Digital","Shamir Driver Intelligence VS","1.59 Poly Plus • Blue Zero DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":2835});
+      S("Visión Sencilla Digital","Shamir Driver Intelligence VS","1.59 Poly Plus • Polarizado DRIVER SUN","Esf -8 a +6 | Cil -6",{"AR Glacier SUN":3655});
+      S("Visión Sencilla Digital","Shamir Driver Intelligence VS","1.59 Poly Plus • Transitions GEN S MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":3979});
+      [["1.49 CR-39 • Blanco",{"Smart VS":619,"Attitude III VS":649}],["1.49 CR-39 • Blue Zero",{"Smart VS":749}],["1.49 CR-39 • Photo Graph",{"Smart VS":1249,"Attitude III VS":1859}],["1.49 CR-39 • Transitions GEN S",{"Smart VS":1889,"Attitude III VS":2309}],["1.59 Poly Plus • Blanco",{"Smart VS":1219,"Attitude III VS":1325}],["1.59 Poly Plus • Blue Zero",{"Smart VS":1375}],["1.59 Poly Plus • Photo Graph",{"Smart VS":2385,"Attitude III VS":2639}],["1.59 Poly Plus • Transitions GEN S",{"Smart VS":2625,"Attitude III VS":3045}],["1.59 Poly Plus • Polarizado",{"Smart VS":2009,"Attitude III VS":2109}],["1.59 Poly Plus • DriveWear (Foto/Pol)",{"Smart VS":3149,"Attitude III VS":3455}],["1.67 Alto Índice • Blanco (AR Expression)",{"Smart VS":2749}],["1.74 Ultra Thin • Blanco (AR Expression)",{"Smart VS":3445}]]
+        .forEach(([m,p])=>S("Visión Sencilla Digital","Shamir Smart VS / Attitude III VS",m,"Smart 12D / Attitude 7D",p));
+      S("Visión Sencilla Convencional","Shamir VS 1.74 Convencional","1.74 Ultra Thin • Blanco AR Expression","Hasta -18D / +12D Comb",{"Único":3339});
+      S("Visión Sencilla Convencional","Shamir VS 1.59 Esférico","1.59 Poly Plus • Blanco","Esf -8 a +6 | Cil -7",{"Único":875});
+      S("Visión Sencilla Convencional","Shamir VS 1.59 Asférico","1.59 Poly Plus","Esf -8 a +6 | Cil -7",{"Blanco (Poly Plus)":1019,"Blue Zero":1085,"Photo Graph":2135,"Transitions GEN S":2649,Polarizado:1755,DriveWear:3099});
+      S("Visión Sencilla Convencional","Shamir VS 1.49 CR-39","1.49 CR-39","Esf -8 a +6 | Cil -7",{"Blanco (CR-39)":465,"Blue Zero":569,"Photo Graph":1189,"Transitions GEN S":1535});
+      S("Tratamientos","Shamir AR Glacier Expression","Antirreflejante Premium","Con o sin tinte",{"Estándar":1459,"Con Tinte":1535});
+      S("Tratamientos","Shamir AR Glacier Blue-Shield UV PRO","Antirreflejante Premium • Blue","Con o sin tinte",{"Estándar":1355,"Con Tinte":1375});
+      S("Tratamientos","Shamir AR Glacier Plus UV PRO","Antirreflejante Avanzado","Con o sin tinte",{"Estándar":1249,"Con Tinte":1269});
+      S("Tratamientos","Shamir AR Glacier PRO","Antirreflejante Estándar","Con o sin tinte",{"Estándar":945,"Con Tinte":975});
+      S("Tratamientos","Shamir SPX / Espejeado","Acabado Premium • Sol","Dorado, plateado, verde y azul",{Espejeado:1355});
+      S("Graduaciones Especiales","Shamir VS Alto Índice 1.67","Ultra Alto Índice • Blanco","Esf -17 a +10 | Cil -4",{"Único":2249});
+      S("Graduaciones Especiales","Shamir VS Bicóncavo","1.49 CR-39 / 1.59 Poly Plus • Blanco","Esf -15 a -24 | Cil -4",{"1.49 CR-39":735,"1.59 Poly Plus":1599});
+      S("Terminadas","Shamir Terminado 1.49 CR-39","Visión Sencilla • Blanco","Esf -4 a +4 | Cil -2",{Blanco:95,"Con AR Glacier PRO":409});
+      S("Terminadas","Shamir Terminado Flat Top 28 CR-39","Bifocal • Blanco","Esf 0 a +3 | Add +1 a +3",{Blanco:179});
+      S("Terminadas","Shamir Terminado 1.59 Poly Plus","Visión Sencilla","Esf -6 a +4 | Cil -2",{Blanco:345,"Blue Zero":495,"Con AR Glacier PRO":705,"Con AR Glacier Plus UV PRO":1175,"Blue Zero + AR Blue-Shield":1459});
+      [["Tinte",75],["Biselado Completo",85],["Antirrayas y UV",105],["Ranurado + Bisel",115],["Biselado Completo + Abrillantado / Facetado",125],["Antirrayas y UV + Tinte",145],["Ranurado + Bisel + Abrillantado / Facetado",169],["Biselado 3 piezas",209],["Biselado 3 piezas + Abrillantado / Facetado",255],["Ranurado + Bisel Material Cliente",255],["Biselado Material Cliente",255],["Biselado Material Cliente + Abrillantado / Facetado",315],["Ranurado + Bisel + Abrillantado / Facetado Material Cliente",315],["Biselado 3 piezas Material Cliente",399],["Biselado 3 piezas + Abrillantado / Facetado Material Cliente",399]]
+        .forEach(([sn,sp])=>S("Servicios",`Shamir Servicio: ${sn}`,"Servicio de laboratorio / montaje","Prismas y dioptrías extras sin costo",{Servicio:sp}));
+      [["991068053","AR HD Blue Armour",569],["991069053","AR HD Green Armour",399],["991044053","Biselado + Ranurado",105],["991048053","Biselado + Ranurado + Abrillantado / Facetado",135],["991033053","Biselado 3 Piezas",169],["991046053","Biselado 3 Piezas + Abrillantado / Facetado",209],["991031053","Biselado Completo",85],["991049053","Biselado Completo + Abrillantado / Facetado",105],["111110053","F. Top 28 CR-39 W (Blanco)",325],["111119053","F. Top 28 CR-39 W (Blanco) Terminado",135],["280201053","F. Top 28 Poly Plus W (Blanco)",779],["294400053","Progresivo HD Element CR-39 Blue Zero",705],["294413053","Progresivo HD Element CR-39 Photo Graph Café",1699],["294417053","Progresivo HD Element CR-39 Photo Graph Gris",1699],["294401053","Progresivo HD Element CR-39 W (Blanco)",619],["294405053","Progresivo HD Element Poly Plus Blue Zero",1239],["294421053","Progresivo HD Element Poly Plus Photo Graph Café",1965],["294425053","Progresivo HD Element Poly Plus Photo Graph Gris",1965],["294408053","Progresivo HD Element Poly Plus W (Blanco)",1199],["132929053","V. Sencillo Poly Plus Blue zero Procesado",589],["132931053","V. Sencillo Poly Plus Blue Zero Terminado",275],["280601053","V. Sencillo Poly Plus Blue Zero Term. AR HD Blue Armour",639],["103006053","V. Sencillo Poly Plus Photo Graph Café",1345],["103007053","V. Sencillo Poly Plus Photo Graph Gris",1345],["280105053","V. Sencillo Poly Plus W (Blanco) Procesado",495],["280102053","V. Sencillo Poly Plus W (Blanco) Terminado",209],["280602053","V. Sencillo Poly Plus W (Blanco) Term. AR HD Green Armour",275]]
+        .forEach(([sku,desc,pr])=>S("Básicos Digitales (CBD)",desc,"Lista Básicos Digital 2026 (CBD-BASICOS)",`SKU: ${sku}`,{CBD:pr}));
+
+      // PROVEDOPTIC
+      [
+        ["Terminadas","CR-39 W (Blanco)","ND 1.499 • Visión Sencilla","0 a ±6 | -6.25 a -10 | Cyl 4D / 6D",{"2D (±6.00)":26,"Esf -6.25 a -10 (PDF)":40,"Esf 6.25 a 10 (Seto)":56,"Cyl 4D (PDF)":52,"Cyl 4D (Seto)":56,"Cyl 4D (VP)":60,"Cyl 6D (PDF)":90,"Cyl 6D (VP)":100,"Cyl 6D (Seto)":108}],
+        ["Terminadas","CR-39 AR","ND 1.499 • Visión Sencilla (Seto)","0.00 a ±6.00 / -0.25 a -2.00",50],
+        ["Terminadas","CR-39 Flat-Top","ND 1.499 • Bifocal","+3.00 / -2.00 / -3.00 Add +3.00",{"W (VP)":46,"W (+3/-2 PDF)":48,"W (Seto +/-)":52,"W (-3.00 PDF)":88,"AR (+3/-2 PDF)":90,"AR (+ Seto)":96,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
+        ["Terminadas","CR-39 Blend (Invisible)","ND 1.499 • Bifocal Invisible","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 y -3 PDF)":48,"W (VP)":48,"W (+ Seto)":56,"W (- Seto)":60,"AR (+3/-2 PDF)":90,"AR (+ Seto)":98,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
+        ["Terminadas","CR-39 Progresivo Corto / W 14mm","ND 1.499 • Progresivo","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 PDF/VP)":130,"W Short (Seto)":150,"W (-3.00 PDF)":170,"AR (+3/-2 PDF)":150,"AR Short (Seto)":174,"AR (-2.25/-3 PDF)":190,"Max AR (PDF)":190}],
+        ["Terminadas","1.56 Hi-Index AR","ND 1.566 • Visión Sencilla","0 a -8 / +0.25 a +6 | Altos",{"2D (PDF/VP)":49,"2D (Seto)":54,"4D (PDF/VP)":110,"4D (Seto)":112,"6D (PDF)":140,"6D (VP)":150,"6D (Seto)":166,"Esf +6.25~+8 (VP)":120,"Esf +6.25~+8 (Seto)":180,"Esf +8.25~+10 (Seto)":208,"Esf -8.25~-10 (VP)":120,"Esf -8.25~-10 (Seto)":138,"Esf -8.25~-15 (PDF)":136,"Esf -10.25~-14 (VP)":190,"Esf -10.25~-16 (Seto)":158,"Esf -14.25~-16 (VP)":230,"Esf -15.25~-20 (PDF)":190,"Esf -16.25~-20 (VP)":250,"Esf -16.25~-20 (Seto)":204,"5da -10.25~-18/-2D (Seto)":276,"6da -10.25~-18/-4D (Seto)":350,"2D -10/-2D (PDF)":120,"2D -15/-2D (PDF)":250,"4D -8/-4D (VP)":180,"4D -10/-4D (PDF)":190,"4D -10/-4D (Seto)":214,"4D -10/-4D (VP)":240,"4D -14/-4D (VP)":300,"4D -15/-4D (PDF)":310,"6D -8/-6D (VP)":260,"6D -10/-6D (PDF)":250,"6D -10/-6D (VP)":340,"6D -15/-6D (PDF)":310}],
+        ["Terminadas","1.56 Hi-Index Tintable HC","ND 1.566 • Blanco Tintable (PDF)","0.00 a -8.00 / +0.25 a +6.00 | -2.00",49],
+        ["Terminadas","1.56 Flat-Top / Invisible / Prog Pro-Plus","ND 1.566 • AR (Vision Plus)","(-)2.00 a (+)3.00 / Add +1 a +3",{"Flat-Top AR":95,"Invisible AR":95,"Progresivo Pro-Plus AR":170}],
+        ["Terminadas","Super Hi-Index AR (Seto)","Seto Óptico • Alta graduación","0.00 a -10.00 / -2.00 a -4.00",{"1era (-10/-2)":140,"Rx2 (-8/-4)":210}],
+        ["Terminadas","1.591 Policarbonato Blanco (HC/W)","ND 1.591 • Visión Sencilla","0.00 a -6.00 / +4.00",{"W (VP 2D)":80,"HC 2D (PDF)":90,"W 1era (Seto)":98,"W 2° 4D (VP)":220,"HC 4D (PDF)":230,"W 2da (Seto)":260,"HC 6D (PDF)":270,"W 3° 6D (VP)":300}],
+        ["Terminadas","1.591 Policarbonato AR","ND 1.591 • Visión Sencilla","0.00 a -8.00 / +4.00",{"AR 2D (VP)":100,"AR 2D (PDF)":104,"AR 1era (Seto)":120,"AR 4D (PDF/VP)":240,"AR 6D (PDF)":280,"AR Rx2 (Seto)":300,"AR 3° 6D (VP)":340,"AR Rx3 (Seto)":372}],
+        ["Terminadas","1.591 Photo Policarbonato AR","ND 1.591 • Fotocromático (PDF)","0.00 a -6.00 / +4/+6",{"2D AR":350,"4D AR":470,"6D AR":560}],
+        ["Terminadas","1.591 Poly Flat-Top","ND 1.591 • Bifocal","+3.00 / -2.00 Add +3.00",{"HC (PDF)":190,"AR (PDF)":196,"W (VP)":220,"AR (VP)":240,"Photo AR (PDF)":740}],
+        ["Terminadas","1.591 Poly Progresivo Corto","ND 1.591 • Progresivo","+3.00 / -2.00 Add +3.00",{"HC (PDF)":370,"AR (PDF)":390,"W (VP)":460,"AR (VP)":480,"Photo AR (PDF)":640}],
+        ["Terminadas","1.556 Photo Blanco / Café / Colores","ND 1.556 • Fotocromático","Visión Sencilla",{"W (VP 2D)":120,"AR 2D (VP)":130,"HC 2D (PDF)":140,"AR 2D (PDF)":160,"Café AR (PDF)":160,"W 2° 4D (VP)":210,"AR 2° 4D (VP)":220,"Colores AR (PDF/VP)":210,"Colores AR (VP -4/2)":220,"Desvanecido AR (PDF)":230,"Esf -8 (PDF)":150,"Esf -10 (VP)":340,"Esf -15 (PDF)":390,"Esf -20 (PDF)":430,"HC 4D (PDF)":270,"AR 4D (PDF)":280,"HC 6D (PDF)":310,"AR 6D (-6/+4 PDF)":330,"AR 3° 6D (VP)":340,"AR 6D (+4.25/+6 PDF)":370}],
+        ["Terminadas","1.556 Photo Flat-Top / Blend / Prog","ND 1.556 • Fotocromático","+3.00 / -2.00 / -3.00 Add +3.00",{"FT W (VP)":250,"FT HC (PDF)":270,"FT AR (VP)":270,"FT AR (PDF)":290,"FT HC (-3 PDF)":310,"Blend HC (PDF)":270,"Blend AR (VP)":270,"Blend AR (PDF)":290,"Prog Pro-Plus W (VP)":330,"Prog Pro-Plus AR (VP)":350,"Prog Corto HC (PDF)":340,"Prog Corto HC (-3 PDF)":380,"Prog Corto AR (PDF)":360,"Prog Corto AR (-3 PDF)":400}],
+        ["Terminadas","1.523 Photo Cristal","ND 1.523 • Cristal Mineral (PDF)","Monofocal y Flat-Top",{"Monofocal -2/-2 o +2/-2":120,"Monofocal -4/-2 o +4/-2":130,"Monofocal -6/-2":140,"Flat-Top":270}],
+        ["Terminadas","1.56 Anti Blue Ray / Blue Block","ND 1.56 • Luz Azul AR / SHMC","2D / 4D / 6D y Altas Esf.",{"2D ECO (PDF)":90,"AR Azul 2D (BB)":110,"SHMC 2D (BB)":120,"2D (PDF)":150,"4D ECO (PDF)":150,"AR Azul 4D (BB)":170,"SHMC 4D (BB)":180,"6D ECO (PDF)":190,"AR Azul 6D (BB)":220,"SHMC 6D (BB)":240,"4D (PDF)":290,"6D (PDF)":320,"SHMC -10/2D":190,"SHMC -14/2D":440,"SHMC -8/4D":280,"SHMC -10/4D":440,"SHMC -8/6D":460,"SHMC -10/6D":520}],
+        ["Terminadas","1.56 Photo Anti Blue Ray","ND 1.56 • Luz Azul + Foto","2D / 4D / 6D, ECO, Return y Spin",{"Return AR Azul 2D":220,"Return SHMC 2D":240,"2D ECO (PDF)":250,"2D (PDF)":320,"Return AR Azul 4D":320,"4D ECO (PDF)":380,"Spin SHMC 2D":400,"4D (PDF)":420,"4D Serie B (PDF)":460,"Return SHMC 4D":480,"Return AR Azul 3°":480,"6D ECO (PDF)":490,"Return SHMC 6D":500,"Colores Spin AR Azul":500,"Spin SHMC 4D":520,"6D (PDF)":530}],
+        ["Terminadas","1.56 Anti Blue Ray FT / Blend / Prog","ND 1.56 • Luz Azul","+3.00 / -2.00 Add +3.00",{"FT AR Azul":180,"Blend AR Azul":180,"FT SHMC":200,"Blend SHMC":200,"FT (PDF)":220,"Blend (PDF)":220,"Prog AR Azul":270,"Prog Corto (PDF)":270,"Prog Pro-Plus SHMC":300,"Foto FT Return AR Azul":320,"Foto Inv Return AR Azul":320,"Foto FT Return SHMC":340,"Foto Inv Return SHMC":340,"Foto FT (PDF)":350,"Foto Prog Return AR Azul":360,"Foto Prog Pro-Plus SHMC":440,"Foto Prog Corto (PDF)":570}],
+        ["Terminadas","1.591 Poly Anti Blue Ray","ND 1.591 • Luz Azul AR / SHMC","2D / 4D / 6D y Foto",{"AR Azul 2D":150,"SHMC 2D":160,"2D (PDF)":170,"AR Azul 4D":170,"SHMC 4D":280,"4D (PDF)":300,"6D (PDF)":340,"SHMC 6D":460,"Foto AR 2D (PDF)":500,"Foto SHMC 2D (BB)":540,"Foto AR 4D (PDF)":590,"Foto SHMC 4D (BB)":660,"Prog Corto AR (PDF)":510,"Prog SHMC (BB)":600,"Prog Corto Foto AR (PDF)":760}],
+        ["Terminadas","1.60 MR-8 / 1.67 Anti Blue Ray","Alto Índice • Luz Azul","2D / 4D / 6D y -20D",{"1.60 MR-8 2D":310,"1.60 MR-8 4D":440,"1.60 MR-8 Foto 2D":800,"1.60 MR-8 Foto 4D":900,"1.67 2D (PDF)":390,"1.67 4D (PDF)":510,"1.67 MR-7 -15D (BB)":510,"1.67 6D (PDF)":590,"1.67 -20D/2D (PDF)":710}],
+        ["Terminadas","1.49 Solar Tintable / Polarizado","ND 1.49 • Solar Neutro","4 colores, polarizado y espejo",{"Solar Tintable (PDF)":60,"Polarizado Neutro (PDF)":260,"Polarizado c/Espejo (PDF)":330,"Polarizado Plano (VP)":350}],
+        ["Bases","Base 1.49 CR-39","Bases para laboratorio","Plana / B200 a B1000",{"Blanco (Seto)":66,"Blanco (PDF/VP)":70,"AR (VP)":130,"Flat-Top W (PDF/Seto)":76,"Flat-Top W (VP)":80,"Flat-Top W B.Plano (VP)":100,"Flat-Top W B2/B8 (PDF)":106,"Flat-Top W Alt (PDF)":136,"Flat-Top AR (Seto)":106,"Flat-Top AR (VP)":130,"Flat-Top HMC (PDF)":120,"Flat-Top HMC B2/B8 (PDF)":150,"Flat-Top AR B.Plano (VP)":160,"Blend W (PDF)":76,"Blend W (Seto)":78,"Blend W (VP)":80,"Blend W B2/B8 (PDF)":106,"Blend AR (Seto)":102,"Blend HMC (PDF)":120,"Blend HMC B8 (PDF)":150,"Prog S/C W (PDF)":160,"Prog S/C W B2/B8 (PDF)":170,"Prog Short W (Seto)":170,"Prog Normal W (PDF)":170,"Prog S/C W +350 (PDF)":190,"Prog S/C AR (PDF)":180,"Prog S/C AR B1/B7 (PDF)":190,"Prog Normal AR (PDF)":190,"Prog Short AR (Seto)":194,"Prog S/C AR +350 (PDF)":210}],
+        ["Bases","Base 1.56 Hi-Index","Bases para laboratorio","Plana / B200 a B1000",{"Blanco (VP)":90,"HC (PDF)":100,"AR (Seto)":110,"AR (PDF/VP)":130,"FT / Inv AR (VP)":130,"Prog Pro-Plus HCT (VP)":200,"Prog Pro-Plus AR (VP)":220,"Prog S/C Max AR (PDF)":220}],
+        ["Bases","Base 1.67 / 1.74 Alto Índice","Bases Vision Plus","0, 2, 4, 6, 8, 10",{"1.67 AR":620,"1.74 HC":2230,"1.74 AR":2415}],
+        ["Bases","Base 1.591 Policarbonato","Bases para laboratorio","Plana / B200 a B1000",{"W (VP)":150,"AR (PDF)":150,"AR (VP)":170,"W (Seto)":172,"AR (Seto)":196,"FT HC (PDF)":190,"FT AR (PDF)":200,"FT W (VP)":240,"FT AR (VP)":260,"Prog Corto HC (PDF)":380,"Prog Corto AR (PDF)":400,"Prog W (VP)":440,"Prog AR (VP)":460,"Foto AR (PDF)":460,"Foto W (VP)":560,"Foto AR (VP)":580,"Foto Prog W (VP)":620,"Foto Prog S/C AR (PDF)":640,"Foto Prog AR (VP)":660,"Foto W Spin (VP)":700,"Foto AR Spin (VP)":760,"Foto FT AR (PDF)":740,"Polarizado (VP)":1300}],
+        ["Bases","Base 1.556 Photo (Fotocromático)","Bases para laboratorio","Plana / B200 a B1000",{"Foto W (VP)":280,"Foto HC (PDF)":300,"Foto AR (VP)":300,"Foto AR (PDF)":310,"Foto Colores AR (PDF)":370,"Foto Colores AR (VP)":380,"Foto Desvanecido AR (PDF)":390,"Foto FT W (VP)":320,"Foto FT HC (PDF)":330,"Foto FT HC B000 (PDF)":360,"Foto FT AR (VP)":340,"Foto FT AR (PDF)":350,"Foto FT HC +350 (PDF)":430,"Foto FT AR +350 (PDF)":450,"Foto Blend W (VP)":320,"Foto Blend HC (PDF)":330,"Foto Blend AR (VP)":340,"Foto Blend AR (PDF)":350,"Foto Prog Pro-Plus W (VP)":350,"Foto Prog Pro-Plus AR (VP)":370,"Foto Prog S/C HC (PDF)":380,"Foto Prog S/C AR (PDF)":390,"Foto Prog Colores AR (VP)":460,"Foto Prog S/C HC +350 (PDF)":480,"Foto Prog S/C AR +350 (PDF)":490,"Foto 1.60 Spin (VP)":930,"Foto 1.67 Spin (VP)":1300,"Foto 1.74 HC Spin (VP)":2970,"Foto 1.74 AR Spin (VP)":3160}],
+        ["Bases","Base 1.523 Photo Cristal","Bases Cristal Mineral (PDF)","B400/B600 Add +3.00",{"Flat-Top":250}],
+        ["Bases","Base Anti Blue Ray / Blue Block","Bases Luz Azul (PDF y Excel BB)","Plana / B50 a B1000",{"1.56 SHMC / AR Azul":190,"1.56 AR (PDF)":240,"1.56 FT / Inv AR Azul":260,"1.56 FT / Inv SHMC":280,"1.56 FT (PDF)":300,"1.56 Blend (PDF)":300,"1.56 Prog AR Azul":300,"1.56 Prog SHMC":340,"1.56 Prog (PDF)":400,"1.56 Foto (PDF)":380,"1.56 Foto Return AR Azul":480,"1.56 Foto Return HC/SHMC":500,"1.56 Foto FT/Inv AR Azul":500,"1.56 Foto Prog AR Azul":500,"1.56 Foto FT (PDF)":510,"1.56 Foto FT/Inv SHMC":540,"1.56 Foto Prog SHMC":540,"1.56 Foto Prog (PDF)":610,"1.56 Foto Colores AR Azul":620,"1.56 Foto Spin SHMC":700,"1.59 Poly HC (BB)":220,"1.59 Poly AR Azul (BB)":220,"1.59 Poly SHMC / PDF":240,"1.59 Poly Foto (PDF)":580,"1.59 Poly Prog (PDF/BB)":600,"1.59 Poly Foto SHMC":700,"1.59 Poly Foto Prog W":760,"1.59 Poly Prog Foto (PDF/BB)":800,"1.60 MR-8 HC":580,"1.60 MR-8 SHMC":620,"1.60 Foto Spin SHMC":1115,"1.67 MR-8 HC":700,"1.67 AR (PDF)":730,"1.67 MR-8 SHMC":740,"1.67 Foto (PDF)":930,"1.67 Foto Spin SHMC":1490,"1.74 AR (PDF)":2150,"1.74 HC (BB)":2510,"1.74 SHMC (BB)":2700,"1.74 Foto HC Spin":3250,"1.74 Foto SHMC Spin":3450}],
+        ["Bases","Base 1.49 Solar / Polarizada","Bases Solares (PDF y VP)","B200/B400/B600",{"Solar Polarizada (PDF)":360,"Solar Polarizada + Espejo (PDF)":400,"Polarizada (VP)":440,"Polarizada + Espejo (VP)":615,"Flat-Top Polarizado (PDF)":700,"Flat-Top Polarizado Gris (VP)":840,"Prog Polarizado Gris (VP)":800,"Prog Polarizado (PDF)":900}]
+      ].forEach(d=>P(...d));
+
+      // NUEVA ERA (+10%)
+      [
+        ["Lentes de Contacto","Biofinity (CooperVision)","30 días y noches • 6 pzas","-0.25 a -12.00 / +0.25 a +7.00",560],
+        ["Lentes de Contacto","Biofinity Rango Alto (CooperVision)","30 días y noches • 6 pzas","-13.00 a -20.00 / +8.50 a +15.00",600],
+        ["Lentes de Contacto","Biofinity Energys (CooperVision)","Digital • 6 pzas","30 días",620],
+        ["Lentes de Contacto","Biofinity Toric (CooperVision)","Astigmatismo • 6 pzas","30 días y noches",740],
+        ["Lentes de Contacto","Biofinity Toric Extra Rango (CooperVision)","Astigmatismo • 6 pzas","60 días",1680],
+        ["Lentes de Contacto","Biofinity Multifocal (CooperVision)","Presbicia • 6 pzas","30 días y noches",1015],
+        ["Lentes de Contacto","Liberti Esférico (CooperVision)","Mensual • 6 pzas","30 días",430],
+        ["Lentes de Contacto","Liberti Tórico (CooperVision)","Astigmatismo • 6 pzas","30 días",575],
+        ["Lentes de Contacto","Clariti 1 Day Esférico (CooperVision)","Uso diario • 30 pzas","1 par diario",470],
+        ["Lentes de Contacto","Clariti 1 Day Tórico (CooperVision)","Astigmatismo diario • 30 pzas","1 par diario",560],
+        ["Lentes de Contacto","Clariti 1 Day Multifocal (CooperVision)","Presbicia diario • 30 pzas","1 par diario",695],
+        ["Lentes de Contacto","Biomedics Now (CooperVision)","Mensual • 6 pzas","30 días",270],
+        ["Lentes de Contacto","Biomedics 55 Evolución (CooperVision)","Mensual • 6 pzas","30 días",425],
+        ["Lentes de Contacto","Biomedics Toric (CooperVision)","Astigmatismo • 6 pzas","30 días",685],
+        ["Lentes de Contacto","PureVision (Bausch & Lomb)","30 días y noches • 6 pzas","Esférico",695],
+        ["Lentes de Contacto","PureVision Toric (Bausch & Lomb)","30 días y noches • 6 pzas","Astigmatismo",885],
+        ["Lentes de Contacto","Ultra (Bausch & Lomb)","Mensual • 6 pzas","30 días",499],
+        ["Lentes de Contacto","Ultra Toric (Bausch & Lomb)","Astigmatismo • 6 pzas","30 días",635],
+        ["Lentes de Contacto","Ultra Multifocal (Bausch & Lomb)","Presbicia • 6 pzas","30 días",850],
+        ["Lentes de Contacto","SofLens Z-59 Comfort (Bausch & Lomb)","Mensual • 6 pzas","30 días",360],
+        ["Lentes de Contacto","SofLens 66 Tórico (Bausch & Lomb)","Astigmatismo • 6 pzas","30 días",525],
+        ["Lentes de Contacto","Lunare Color (Bausch & Lomb)","Cosmético • 2 pzas (1 par)","Neutros y graduados (30 días)",215],
+        ["Lentes de Contacto","Star Colors (Bausch & Lomb)","Cosmético","1 par",180],
+        ["Lentes de Contacto","Optima 38 (Bausch & Lomb)","Anual • 1 par","1 año",905],
+        ["Lentes de Contacto","Biotrue 1 Day (Bausch & Lomb)","Uso diario","Esférico",425],
+        ["Lentes de Contacto","Biotrue 1 Day Tórico (Bausch & Lomb)","Uso diario","Astigmatismo",505],
+        ["Lentes de Contacto","Acuvue Oasys (Johnson)","30 días y noches • 6 pzas","Esférico",525],
+        ["Lentes de Contacto","Acuvue Oasys Toric (Johnson)","30 días y noches • 6 pzas","Astigmatismo",725],
+        ["Lentes de Contacto","Acuvue 2 (Johnson)","15 días • 6 pzas","Esférico",330],
+        ["Lentes de Contacto","1-Day Acuvue Oasys (Johnson)","Uso diario • 30 pzas","1 par diario",575],
+        ["Lentes de Contacto","1-Day Acuvue Moist (Johnson)","Uso diario • 30 pzas","1 par diario",455],
+        ["Lentes de Contacto","1-Day Acuvue Moist Toric (Johnson)","Uso diario • 30 pzas","Astigmatismo",625],
+        ["Lentes de Contacto","Acuvue Vita (Johnson)","Mensual • 6 pzas","30 días y noches",565],
+        ["Lentes de Contacto","Acuvue Vita Toric (Johnson)","Mensual • 6 pzas","Astigmatismo",785],
+        ["Lentes de Contacto","Air Optix Night & Day (Alcon)","30 días y noches • 6 pzas","Esférico",1371],
+        ["Lentes de Contacto","Dailies AquaComfort (Alcon)","Uso diario • 30 pzas","1 par diario",460],
+        ["Lentes de Contacto","Dailies Total 1 (Alcon)","Uso diario • 30 pzas","1 par diario",925],
+        ["Lentes de Contacto","Dailies Astigmatismo (Alcon)","Uso diario • 30 pzas","Astigmatismo",720],
+        ["Lentes de Contacto","Dailies Multifocal (Alcon)","Uso diario • 30 pzas","Presbicia",865],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Esférico (Alcon)","30 días y noches • 6 pzas","Esférico",610],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Tórico (Alcon)","30 días y noches • 6 pzas","Astigmatismo",845],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Multifocal (Alcon)","30 días y noches • 6 pzas","Presbicia",1395],
+        ["Lentes de Contacto","FreshLook ColorBlends Neutros (Alcon)","Cosmético • 1 par (30 días)","Sin graduación",250],
+        ["Lentes de Contacto","FreshLook ColorBlends Graduados (Alcon)","Cosmético • 1 par (30 días)","Con graduación",250],
+        ["Lentes de Contacto","FreshLook ColorBlends One Day Neutros (Alcon)","Cosmético diario • 5 pares","Sin graduación",377],
+        ["Lentes de Contacto","Air Optix Colors (Alcon)","Cosmético • 2 pzas","30 días y noches",385],
+        ["Lentes de Contacto","Lente Sense Esférico","Anual / Alta graduación","Por rango",{"-0.25 a -12.00":265,"-12.50 a -20.00":300,"-21.00 a -25.00":405}],
+        ["Lentes de Contacto","Lente Sense Tórico","Astigmatismo","Baja / Alta / Color",{"Tórico Baja":705,"Tórico Alta":920,"Tórico Color":1900}],
+        ["Lentes de Contacto","Pupila Negra 1 Año (Pieza)","Protésico • 1 pieza","Sense / Galaxy",{"Sense":620,"Galaxy":620}],
+        ["Lentes de Contacto","Hidrosoft UV Soft 1 Año (1 Par)","Anual • Altas graduaciones","1 par",{"-13.00 a -20.00":675,"+6.50 a +20.00":675,"-21.00 a -25.00":815,"Toric 1 Año":2600}],
+        ["Lentes de Contacto","Starshine / Starshine Colors","Cosmético","Verde Graine, Azul Morgana, Gris Elga, Coco Carlin, Calipso",190],
+        ["Lentes de Contacto","Lente de Fantasía Magic","Cosmético / Fantasía","Varios modelos",190],
+        ["Lentes de Contacto","Lab. Nacional CDMX: RGP (Gas Permeable)","Rígido RGP","Por DK",{"20 DK":730,"50 DK":815,"70 DK":915}],
+        ["Lentes de Contacto","Lab. Nacional CDMX: Lente Anual Blando","Blando convencional","Esférico / Tórico",{"Esférico":610,"Tórico":1400}],
+        ["Soluciones y Gotas","Kit de Inicio Lentes de Contacto","Solución básica","Nueva Era",125],
+        ["Soluciones y Gotas","ReNu Soluciones (Bausch & Lomb)","Limpieza y mantenimiento","Varios tamaños",{"ReNu 60 ml c/caja":98,"ReNu No Rub 120 ml":130,"ReNu No Rub 500 ml":280,"ReNu Adv. Kit 60 ml":122,"ReNu Adv. Kit 120 ml":170,"ReNu Adv. Kit 355 ml":235,"ReNu Adv. Kit 500 ml":290,"Gotas Lubricantes ReNu":140}],
+        ["Soluciones y Gotas","Biotrue Soluciones y Gotas (B&L)","Limpieza e hidratación","Presentaciones",{"60 ml":110,"120 ml":152,"300 ml":240,"Gotas Biotrue":290}],
+        ["Soluciones y Gotas","Artelac / Moisture / Ocudrive","Gotas oftálmicas","Lubricación",{"Moisture Eyes":175,"Artelac Splash":510,"Artelac Rebalance":835,"Ocudrive Advance":950}],
+        ["Soluciones y Gotas","AO Sept HydraGlyde 355 ml (Alcon)","Peróxido","Limpieza profunda",245],
+        ["Soluciones y Gotas","Opti-Free PureMoist (Alcon)","Solución multipropósito","Varios tamaños",{"90 ml":120,"120 ml":145,"300 ml":215,"Gotas Rehumectantes":85}],
+        ["Soluciones y Gotas","Systane Gotas (Alcon)","Lubricante ocular 10 ml","Presentaciones",{"Systane Ultra 10 ml":530,"Systane Ultra Plus 10 ml":565,"Systane Complete 10 ml":635}],
+        ["Soluciones y Gotas","Soft Clean / Optigas / Lubrilens","Limpieza RGP / Blandos","Frascos",{"Soft Clean 120 ml":125,"Optigas 60 ml":125,"Lubrilens 15 ml":116}],
+        ["Soluciones y Gotas","Poyssa Multiplus","Solución multipropósito","Presentaciones",{"60 ml":40,"120 ml":63,"360 ml":91,"Paquete 60 ml (10 pzas)":400,"Ultra 60 ml":60,"Ultra 120 ml":100,"Ultra 360 ml":140,"Simplus 105 ml":185,"Vista Plus Lub. 30 ml":85}],
+        ["Soluciones y Gotas","Avizor All Clean / Única / Alvera","Soluciones Avizor","Presentaciones",{"All Clean 60 ml":75,"All Clean 100 ml":110,"All Clean 350 ml":170,"Única Sensitive 60 ml":82,"Única Sensitive 100 ml":120,"Única Sensitive 350 ml":190,"Alvera 60 ml":115,"Alvera 100 ml":149,"Alvera 350 ml":225,"Ever Clean 225 ml":305}],
+        ["Soluciones y Gotas","Avizor GP / Lacrifresh / Saline","RGP y Lubricantes Avizor","Presentaciones",{"GP Kit":153,"GP Cleaner 30 ml":155,"GP Conditioner 120 ml":165,"GP Multi 240 ml":175,"Contaxine 70 ml":85,"Lacrifresh Cleaning 15 ml":125,"Lacrifresh Moisture 15 ml":160,"Lacrifresh Ocudry":300,"Saline Unidose 30x5":320}],
+        ["Soluciones y Gotas","Opticlear Limpiador Líquido","Limpiador de armazones y micas","Por volumen",{"20 ml":16,"40 ml":19,"70 ml":21,"250 ml":65,"1 Litro":110}],
+        ["Soluciones y Gotas","ZEISS Limpieza y Antifog","Accesorios de limpieza ZEISS","Original",{"Lens Wipes":85,"Toallas Antifog 30 pzas":90,"Kit Limpieza ZEISS":90,"Solución Limpieza ZEISS":115,"Antifog ZEISS":160}],
+        ["Accesorios y Estuches","Accesorios de Mostrador / Taller","Estuches, cordones y refacciones","Unitarios / Docena",{"Estuche Lente Contacto":7,"Flejes":8,"Estuches Duros":23,"Plaquetas":50,"Tornillos":50,"Cordones (Docena)":70,"Exhibidor 3 Armazones":135,"Exhibidor 4 Armazones":140,"Microfibra Gemma":380,"Microfibra Aidefu":380,"Bolsa Caja de Prueba":490,"Tiras Fluoresceína 100":670,"Tiras Fluoresceína 300":1370}],
+        ["Accesorios y Estuches","Maletas Acordeón Espacio Grande","Exhibición / Vendedor","Por capacidad",{"60 Espacios":1800,"80 Espacios":2100,"100 Espacios":2600,"120 Espacios":2800,"140 Espacios":3100,"180 Espacios":3400,"200 Espacios":3810}],
+        ["Accesorios y Estuches","Maletas Acordeón Espacios Chicos","Exhibición / Vendedor","Por capacidad",{"72 Espacios":1800,"96 Espacios":2100,"120 Espacios":2600}],
+        ["Accesorios y Estuches","Maletas Espacios Grande / Chico","Portafolios","Por capacidad",{"24 Grande":700,"36 Grande":800,"48 Grande":1100,"60 Grande":1600,"72 Grande":1800,"45 Chico":1000,"60 Chico":1600,"75 Chico":1900,"90 Chico":2100,"180 Espacios":3800}],
+        ["Accesorios y Estuches","Charolas y Maletas Tipo Carrito","Exhibición","Modelos",{"Charola 12 Esp Grande":170,"Charola 15 Esp Chico":170,"Charola Extra 18 Vinil":400,"Charola Extra 18 Poliéster":400,"Carrito 6 Charolas 12 Esp":1800,"Carrito 12 Charolas 12 Esp":3500,"Carrito 10 Charolas 15 Esp":3800,"Carrito 10 Charolas 18 Esp":3800}],
+        ["Equipo de Gabinete","Armazones y Cajas de Pruebas","Optometría clínica","Modelos",{"Armazón Prueba Económico":350,"Armazón Prueba Japonés":1100,"Armazón Prueba Titanium":1600,"Caja Progresivos":3250,"Caja Pruebas Chica Aluminio":3800,"Caja Pruebas Chica Madera":4000,"Caja Pruebas Grande Aluminio":5000,"Caja Pruebas Grande Madera":5500}],
+        ["Equipo de Gabinete","Equipos de Medición y Gabinete","Instrumentación clínica","Nueva Era",{"Lámpara Activadora Photo":600,"Ojo Anatómico":1000,"Cartilla Lectura CP-37C":1200,"Extractor Tornillos Armazón":1400,"Luces de Worth Pack":1450,"Pupilómetro Manual":1600,"Reglas Esquioscópicas":1700,"Regla Adaptar Progresivos":1700,"Ojo Esquemático":1700,"Banco Giratorio Gabinete":1800,"Uveómetro UV-100A":2000,"Ventilet":2540,"Lensómetro Portátil":2900,"Pupilómetro Digital":3800,"Mesa Elevación s/Cajón":6000,"Bastones 14 y 16 Armazones":6690,"Lensómetro Manual":6800,"Mesa Elevación c/Cajón":6800}]
+      ].forEach(d=>N(...d));
+
+      return list;
+    }
+
+    const DEFAULT_CATALOG=buildDefaultCatalog();
+    const defaultLabCfg=()=>({iva:16,factor:2.5,labDisc:0,factorBase:"withIva",promoMode:"passToClient",round:"exact"});
+
+    function loadCatalog(){try{const s=localStorage.getItem(STORAGE_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length>0)return p;}}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_CATALOG));}
+    const saveCatalogStorage=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(catalog));
+
+    function loadConfig(){
+      let base={pin:"1992",viewMode:"cards",labs:{}};
+      try{
+        const s=localStorage.getItem(CONFIG_KEY);
+        if(s){const p=JSON.parse(s);base={...base,...p};}
+        else{
+          const old=localStorage.getItem("optica_config_v3");
+          if(old){const op=JSON.parse(old);base.pin=op.pin??"1992";base.viewMode=op.viewMode||"cards";REAL_LABS.forEach(l=>base.labs[l]={...defaultLabCfg(),iva:op.iva??16,factor:op.factor??2.5,factorBase:op.factorBase||"withIva",round:op.round||"exact"});}
+        }
+      }catch(e){}
+      REAL_LABS.forEach(l=>{base.labs[l]={...defaultLabCfg(),...(base.labs[l]||{})};});
+      return base;
+    }
+    const saveConfigStorage=()=>localStorage.setItem(CONFIG_KEY,JSON.stringify(config));
+    const getLabCfg=(lab)=>config.labs[lab]||defaultLabCfg();
+
+    let catalog=loadCatalog(), config=loadConfig();
+    let selectedLab="Todos", selectedCat="Todos", selectedTech="Todos", searchQuery="";
+    let editingLabSetting="Essilor", viewMode=config.viewMode||"cards";
+    let selectedTreatment={}, selectedColor={}, selectedShamirAR={}, selectedShamirSpx={}, selectedShamirSpxColor={};
+    let cart=[], isClientMode=false, toastTimer=null;
+
+    const esc=(s)=>String(s??"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const escJs=(s)=>esc(JSON.stringify(String(s??"")));
+    const fmt=(n)=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+    const SVG_FALLBACK=`<div style="display:flex;align-items:center;gap:11px;"><svg width="76" height="34" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#0e1b33" fill="none" stroke-width="5.2" stroke-linecap="butt"><line x1="0" y1="55" x2="62" y2="55"/><line x1="198" y1="55" x2="260" y2="55"/><path d="M62,55 C86,10 174,10 198,55 C174,100 86,100 62,55 Z" stroke-linejoin="round"/><circle cx="130" cy="55" r="30"/><path d="M130,37 V77 A22,22 0 1,1 152,55 H120"/></g></svg><span style="font-family:'Arial Narrow',Arial,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:1.4px;color:#0e1b33;">PROFESIONALES ÓPTICOS</span></div>`;
+    function renderBrandLogos(){const src=localStorage.getItem(LOGO_KEY)||"logo.png";document.getElementById("headerLogoSlot").innerHTML=`<img src="${esc(src)}" alt="Profesionales Ópticos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;align-items:center;">${SVG_FALLBACK}</div>`;}
+    function uploadCustomLogo(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{localStorage.setItem(LOGO_KEY,ev.target.result);renderBrandLogos();showToast("Logotipo actualizado");};r.readAsDataURL(f);e.target.value="";}
+    function clearCustomLogo(){localStorage.removeItem(LOGO_KEY);renderBrandLogos();showToast("Logo restaurado");}
+    function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);}
+
+    function calcPricing(listNoIva, labName){
+      const lc=getLabCfg(labName);
+      const promo=Math.min(95,Math.max(0,Number(lc.labDisc)||0))/100;
+      const iva=Math.max(0,Number(lc.iva)||0)/100;
+      const factor=Number(lc.factor)||1;
+      const costNoIva=listNoIva*(1-promo);
+      const costWithIva=costNoIva*(1+iva);
+      const listWithIva=listNoIva*(1+iva);
+      const base=(lc.promoMode==="keepPublic")?(lc.factorBase==="withIva"?listWithIva:listNoIva):(lc.factorBase==="withIva"?costWithIva:costNoIva);
+      let publicPrice=base*factor;
+      if(lc.round==="10")publicPrice=Math.round(publicPrice/10)*10;
+      else if(lc.round==="50")publicPrice=Math.round(publicPrice/50)*50;
+      const profit=publicPrice-costWithIva;
+      return{listNoIva,costNoIva,costWithIva,publicPrice,profit,marginPct:publicPrice>0?(profit/publicPrice)*100:0,lc};
+    }
+
+    function getLensColors(p, activeTreat){
+      const txt=`${p.name} ${p.variant} ${activeTreat}`.toLowerCase();
+      if(txt.includes("adaptivesun")) return COLOR_GROUPS.adaptivesun;
+      if(txt.includes("polariz")||txt.includes("xperio")) return COLOR_GROUPS.polarizado;
+      if(txt.includes("transitions")||txt.includes("tgns")) return COLOR_GROUPS.transitions;
+      return null;
+    }
+
+    // Catálogo dinámico de tratamientos Shamir (AR Glacier + SPX Espejeado)
+    function getShamirTreatmentCatalog(){
+      const findPrice=(name,key,def)=>{
+        const prod=catalog.find(x=>x.lab==="Shamir"&&x.name===name);
+        return prod&&prod.prices&&prod.prices[key]!==undefined?Number(prod.prices[key]):def;
+      };
+      return{
+        arOptions:[
+          {n:"Sin Antirreflejante",p:0},
+          {n:"AR Glacier PRO",p:findPrice("Shamir AR Glacier PRO","Estándar",945)},
+          {n:"AR Glacier Plus UV PRO",p:findPrice("Shamir AR Glacier Plus UV PRO","Estándar",1249)},
+          {n:"AR Glacier Blue-Shield UV PRO",p:findPrice("Shamir AR Glacier Blue-Shield UV PRO","Estándar",1355)},
+          {n:"AR Glacier Expression",p:findPrice("Shamir AR Glacier Expression","Estándar",1459)}
+        ],
+        spxPrice:findPrice("Shamir SPX / Espejeado","Espejeado",1355)
+      };
+    }
+
+    // Verifica si un producto Shamir admite seleccionar AR + SPX Espejeado
+    // Excluye Tratamientos, Servicios, conceptos no-mica de CBD y cualquier producto/opción que YA tenga AR aplicado
+    function isShamirTreatable(p, activeTreat){
+      if(p.lab!=="Shamir") return false;
+      if(p.category==="Tratamientos"||p.category==="Servicios") return false;
+      if(p.category==="Básicos Digitales (CBD)"&&/^(ar\b|biselado)/i.test(p.name.trim())) return false;
+      const txt=`${p.name} ${p.variant} ${activeTreat}`.toLowerCase();
+      if(/\bar\b/i.test(txt)||txt.includes("antirreflejante")||txt.includes("glacier")) return false;
+      return true;
+    }
+
+    function getShamirExtras(p, activeTreat){
+      if(!isShamirTreatable(p, activeTreat)){
+        return{treatable:false,arName:"Sin Antirreflejante",arPrice:0,spxOn:false,spxColor:"",spxPrice:0,extraCostNoIva:0,extraLabel:"",uidKey:""};
+      }
+      const catT=getShamirTreatmentCatalog();
+      const arName=selectedShamirAR[p.id]&&catT.arOptions.some(o=>o.n===selectedShamirAR[p.id])?selectedShamirAR[p.id]:"Sin Antirreflejante";
+      const arObj=catT.arOptions.find(o=>o.n===arName)||catT.arOptions[0];
+      const spxOn=!!selectedShamirSpx[p.id];
+      const spxColor=spxOn?(selectedShamirSpxColor[p.id]&&SPX_COLORS.some(c=>c.n===selectedShamirSpxColor[p.id])?selectedShamirSpxColor[p.id]:SPX_COLORS[0].n):"";
+      const spxPrice=spxOn?catT.spxPrice:0;
+      const extraCostNoIva=(Number(arObj.p)||0)+(Number(spxPrice)||0);
+      const parts=[];
+      if(arObj.p>0) parts.push(arObj.n);
+      if(spxOn) parts.push(`SPX Espejeado (${spxColor})`);
+      
